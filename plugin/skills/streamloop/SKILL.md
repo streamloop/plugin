@@ -34,7 +34,9 @@ Credits are spent only while a stream is live, by resolution and frame rate; on 
 
 ## The workspace
 
-Streams, media, destinations and credits belong to a **workspace**. A connection works in one, chosen when the user connected the Streamloop connector; `account_get` names it. No tool switches workspace: when something the user is sure exists isn't in `stream_list`, `upload_list` or `destination_list`, it is most likely in another workspace, and the user connects again choosing that one. Members, roles and API keys are managed in the dashboard.
+Streams, media, destinations and credits belong to a **workspace**. `account_get` names the active one. If a stream or scene is missing, use `workspace_list` to check which workspaces this connection can access. When the user wants a different workspace, call `workspace_switch { workspaceId: "wksp_…" }` with its listed ID and check for `active: true` before continuing. This affects subsequent calls across chats on the same connection. The dashboard keeps its own selection. Reconnect to grant access to a workspace outside the list. Members, roles and API keys are managed in the dashboard.
+
+Use the dashboard URLs in `links` when sharing a result. Prefer `studio` for scene work, `playlist` or `youtube` for that settings tab, `stream` for the loop, `library` for media, and `billing` for credits. Use `loops` when there is no individual stream.
 
 ## Which way in
 

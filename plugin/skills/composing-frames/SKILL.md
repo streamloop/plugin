@@ -7,6 +7,8 @@ description: "Lays out and restyles the frames of a Streamloop scene through the
 > With the Streamloop MCP: a scene is reached by its id, `sceneId` (`scn_…`): `stream_get` answers it for a scene stream, and `stream_create { name, kind: "scene" }` makes a new one. Every `scene_*` tool takes it. A call written `scene_get('frame/intro', { as: 'image' })` is `scene_get { sceneId, path: "frame/intro", as: "image" }`, and `scene_set('frame/intro', { replace: … })` is `scene_set { sceneId, path: "frame/intro", replace: … }`: `replace` is the whole resource, `merge` only the fields to change (a merge patch, or one text edit `{ old, new }`). To have a change refused when someone edited the resource meanwhile, add `basedOnVersionId`: the `revision` you read. Every set changes the draft only; `scene_publish { sceneId }` puts the whole draft on air at once on every stream that plays the scene, so tell the user what will change first. Starting one from nothing: skill building-scenes.
 
 ## Workflow
+Read `scene_get('types/frame')` to see this scene's element props, bindings and allowed calls. For an edit, batch it with the frame using `scene_get { sceneId, paths: ["types/frame", "frame/board"] }`. Send only the JSX as `code`. If a check fails, read the returned `typesPath` alongside the diagnostics.
+
 1. New frame: pick an id that isn't taken (scene_get('frame/*') lists them). Existing frame: get it (its code and revision).
 2. Decide the structure before any coordinates: which things move together? Rows, columns, cards, badges and anything with text → a Stack (it flows its children). Layers that keep their own x/y but should show, hide or move together → a Group, or a fragment `<>…</>` under one condition. One-off placement on the frame → an element with x/y.
 3. Write the code and set it: `merge: { old, new }` for a small change (one text edit per call), `replace: { name, description, code }` for a new or rewritten frame (send all three on a rewrite: `replace` is the whole frame). The stored code is re-indented on every set; `old` matches ignoring whitespace, so edit from the code you last read without re-reading it.
@@ -17,12 +19,13 @@ description: "Lays out and restyles the frames of a Streamloop scene through the
 ```jsx
 <Frame background={{ type: "video", source: "studioFeed" }}>
   <Stack id="strap" x={96} y={836} direction="column" gap={4} padding={[20, 32]} style={{ background: "#0B0F1AE6", borderRadius: 16 }} motion={{ enter: { kind: "rise", ms: 420 } }}>
-    <Text id="guestName" value={controls.guestName} style={{ fontSize: 56, fontWeight: 800, color: "#FFFFFF" }} />
-    <Text id="guestTitle" value={controls.guestTitle} style={{ fontSize: 30, color: "#FFFFFFB3" }} />
+    <Text id="guestName" style={{ fontSize: 56, fontWeight: 800, color: "#FFFFFF" }}>{controls.guestName}</Text>
+    <Text id="guestTitle" style={{ fontSize: 30, color: "#FFFFFFB3" }}>{controls.guestTitle}</Text>
   </Stack>
 </Frame>
 ```
 - `code` is the `<Frame>` element alone: the frame's id is its path. Layer ids are unique in the whole show; keep existing ones. Name layers with `layer={{ name, description }}`.
+- Put content between the tags. Write `<Text>Headlines</Text>`, `<Text>{row.title}</Text>` or `<Text>Rank {row.rank}</Text>`. Use one numeric expression in `<Number format="0,0">{row.views}</Number>`. When editing a single layer as JSON, set `props.value`.
 - Backgrounds: `{ type: "solid", color }` · `{ type: "gradient", from, to, angle }` · `{ type: "image", src }` · `{ type: "video", source }`, with literal values (no bindings or tokens; for a token colour, put a full-frame Rect first).
 - Elements: Stack, Group, Rect, Text, Number, Clock, Ticker, Image, Video, Lottie, Aurora, Audio, and the show's components. Their props: scene_get('element/<Type>'); the box props all share: scene_get('element').
 - A picture from the web: give its URL as `src`. Setting the frame imports it into the show (the answer names the file, `uploads/…`) and the code names the file from then on — on air the channel renders files, never URLs. A URL that can't be fetched is refused: use another picture.

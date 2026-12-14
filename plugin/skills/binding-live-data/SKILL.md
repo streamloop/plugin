@@ -6,13 +6,15 @@ description: "Shows live values in a Streamloop scene through the Streamloop MCP
 
 > With the Streamloop MCP: a scene is reached by its id, `sceneId` (`scn_…`): `stream_get` answers it for a scene stream, and `stream_create { name, kind: "scene" }` makes a new one. Every `scene_*` tool takes it. A call written `scene_get('frame/intro', { as: 'image' })` is `scene_get { sceneId, path: "frame/intro", as: "image" }`, and `scene_set('frame/intro', { replace: … })` is `scene_set { sceneId, path: "frame/intro", replace: … }`: `replace` is the whole resource, `merge` only the fields to change (a merge patch, or one text edit `{ old, new }`). To have a change refused when someone edited the resource meanwhile, add `basedOnVersionId`: the `revision` you read. Every set changes the draft only; `scene_publish { sceneId }` puts the whole draft on air at once on every stream that plays the scene, so tell the user what will change first. Starting one from nothing: skill building-scenes.
 
+Read `scene_get('types/frame')` for the scene's bindings, helpers, element props and examples. For one input, `scene_get('types/source/markets')` uses the bare ID. It shows the row fields and their types without loading rows. Follow the returned `binding` exactly, including bracket notation for IDs like `sources["studio-feed"]`.
+
 ## What a frame can read
 | Root | Holds | Where its shape is |
 |---|---|---|
 | `state.…` | Show state, written by the script | scene_get('script/state.ts') |
 | `data.<id>.rows` | A table's rows (`status` too) | scene_get('source/data/<id>') → its schema's columns |
 | `sources.<id>.track.title` / `.next` | A playlist's now playing (`next`: the next item's title, a string); no `track` while it plays nothing (an empty playlist) — show those layers under `{sources.<id>.track ? … : null}` | — |
-| `sources.<id>.status` | A media source's `live`, `waiting`, `down`, `empty`, `idle` (not on a frame on air or cued, so not running) | — |
+| `sources.<id>.status` | A media input's status. For RTMP, test `=== "live"` for usable video. The other branch covers startup, disconnect and failure. | `scene_get('types/source/<id>')` |
 | `show.frame`, `show.next`, `show.live` | What's on air | — |
 | `show.now` | The current time | — |
 | `controls.<id>` | The operator's inputs (toggle, text, number, select); declare one with scene_set('control/<id>', { replace: { type, label, default?, group? } }) — a toggle reads as a boolean; the picture shows controls at their `default`; no script needed | scene_get('control/*') |
@@ -23,20 +25,20 @@ Every path is checked when the frame is set: a path that doesn't exist is refuse
 The frame is what viewers see: a value that isn't there yet hides its layer (a condition), never stands in as a source's name or a note to the operator ("add tracks", "playlist is empty") — those go in your answer.
 
 ## Syntax (in a frame's JSX)
-- Binding: `value={controls.guestName}`, `style={{ color: tokens.colors.accent }}`
-- Template: ``value={`Now playing: ${sources.music.track.title}`}``
+- Bind a label with `<Text style={{ color: tokens.colors.accent }}>{controls.guestName}</Text>`.
+- Mix words and bindings with `<Text>Now playing · {sources.music.track.title}</Text>`.
 - Condition: `{state.breaking ? <Stack id="alert" …/> : null}`. Else: `{state.live ? <A …/> : <B …/>}`. Several layers under one condition: a fragment, `{cond ? <Video …/> : <><Text …/><Stack …/></>}` — each keeps its x/y (unlike wrapping them in a Stack, which re-flows them).
-- Repeat: `{data.stories.rows.map((row) => <Stack id="card" key={row.id} max={6}><Text id="cardTitle" value={row.title} /></Stack>)}` — `max` on the repeated element caps it; part of a list is `slice(data.songs.rows, 1, 4).map(…)` ("the next three").
-  - `key` is required: the row's `id` (every row has one — typed-in rows name it, fetched rows get one); `max` caps the count (default 50). Text is always a `<Text value=…/>`, never bare text in a Stack.
+- Repeat: `{data.stories.rows.map((row) => <Stack id="card" key={row.id} max={6}><Text id="cardTitle">{row.title}</Text></Stack>)}` — `max` on the repeated element caps it; part of a list is `data.songs.rows.slice(1, 4).map(…)` ("the next three").
+  - `key` is required: the row's `id` (every row has one — typed-in rows name it, fetched rows get one); `max` caps the count (default 50). Wrap labels in `<Text>…</Text>` inside a Stack.
   - Put the repeat inside a Stack so the rows lay out; `$index`, `$count`, `$first`, `$last` exist alongside the row (not on it).
   - Rows keep their nesting: `row.meta.price`, `data.quote.rows[0].regularMarketPrice` are fields like any other.
-- A crawl takes a list, no repeat: `<Ticker id="crawl" items={data.stories.rows} field="title" …/>` (or `items={slice(data.stories.rows, 0, 5)}`) scrolls each row's `title` in a loop (skill composing-frames, examples). A Ticker has no per-item template or condition and doesn't say which row is passing: a badge per row, or a row shown differently, is a repeat of Stacks, not a Ticker.
-- Expressions are these JS operators — `+ - * / %`, `=== !== < <= > >=`, `&& || !`, `? :` — index and member access (`rows[state.index % 6].title`), and only these functions: `date(v, "DD/MM/YYYY")`, `time(v, "HH:mm")`, `upper(v)`, `lower(v)`, `truncate(v, 40)`, `number(v, "0,0.00")` (`0,0` groups thousands, `0` doesn't, `.00` the decimals, text before or after the digits stays — `"$0,0.00"` — a `%` after the digits shows a fraction as a percentage: `number(0.645, "0.0%")` → `64.5%` (a value already in percent: `number(v, "0.0") + "%"`), and a leading `+` always shows the sign: `"+0.00"`; other patterns are refused), `percent(v)`, `fallback(v, "—")` (in a text; a Number's value takes a number: `fallback(v, 0)`), `slice(list, start, end)`, `String(v)`, `Number(v)`, `Boolean(v)`. No other methods (`.map` is only the repeat), loops or calls: filtering, sorting and paging belong in a formula (skill shaping-data) or the script.
+- A ticker takes a list. Use `<Ticker id="crawl" items={data.stories.rows} field="title" />` to scroll every title. If a board already shows the first eight, use `items={data.stories.rows.slice(8)}` for the rest. A ticker has one style for every item. Use a repeat of Stacks for badges or per-row conditions (skill composing-frames, examples).
+- Expressions are these JS operators — `+ - * / %`, `=== !== < <= > >=`, `&& || !`, `? :` — index and member access (`rows[state.index % 6].title`), and only these functions: `date(v, "DD/MM/YYYY")`, `time(v, "HH:mm")`, `upper(v)`, `lower(v)`, `truncate(v, 40)`, `number(v, "0,0.00")` (`0,0` groups thousands, `0` doesn't, `.00` the decimals, text before or after the digits stays — `"$0,0.00"` — a `%` after the digits shows a fraction as a percentage: `number(0.645, "0.0%")` → `64.5%` (a value already in percent: `number(v, "0.0") + "%"`), and a leading `+` always shows the sign: `"+0.00"`; other patterns are refused), `percent(v)`, `fallback(v, "—")` (in a text; a Number's value takes a number: `fallback(v, 0)`), `slice(list, start, end)`, `String(v)`, `Number(v)`, `Boolean(v)`. Use `.slice(start, end).map(…)` for a range of rows. For other methods, loops or calls, filtering, sorting and paging belong in a formula (skill shaping-data) or the script.
 
 ## Example: the score from state
 ```jsx
 <Stack id="scoreBug" x={760} y={54} direction="row" gap={24} align="center" padding={[12, 32]} style={{ background: "#0B0F1AE6", borderRadius: 12 }}>
-  <Text id="home" value={`HOME ${state.score.home}`} style={{ fontSize: 40, fontWeight: 800, color: "#FFFFFF" }} />
-  <Text id="away" value={`${state.score.away} AWAY`} style={{ fontSize: 40, fontWeight: 800, color: "#FFFFFF" }} />
+  <Text id="home" style={{ fontSize: 40, fontWeight: 800, color: "#FFFFFF" }}>HOME {state.score.home}</Text>
+  <Text id="away" style={{ fontSize: 40, fontWeight: 800, color: "#FFFFFF" }}>{state.score.away} AWAY</Text>
 </Stack>
 ```

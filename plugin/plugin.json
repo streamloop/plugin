@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "streamloop",
-  "version": "1.2.6",
+  "version": "1.2.8",
   "description": "Run 24/7 streams and build live scenes on Streamloop: the Streamloop MCP server and the skills to use it well.",
   "author": {
     "name": "Streamloop",
@@ -57,7 +57,7 @@
             },
             {
               "description": "Build a live scene that shows data from a public source and link it to two destinations, without going live.",
-              "prompt": "In Streamloop, create a live scene stream called \"City Weather\" that shows the current temperature in London, Tokyo and New York, one city at a time. Use a free public weather source. Link it to my destinations \"Test destination A\" and \"Test destination B\", but do not start it. Then show me a preview picture of one of its frames.",
+              "prompt": "In Streamloop, create a live scene stream called \"City Weather\" that shows the current temperature in London, Tokyo and New York, one city at a time. Use a free public weather source. Link it to my destinations \"Test destination A\" and \"Test destination B\". Publish the scene so it is ready, but do not start the stream. Then show me a preview picture of one of its frames.",
               "tools_triggered": "stream_create, scene_get, scene_set, scene_publish, destination_list, stream_add_output",
               "expected_behavior": "Creates a draft scene stream named \"City Weather\", reads the three temperatures from a public weather API, builds the frames with several scene_get and scene_set calls, publishes the scene, shows a preview picture with a real temperature on it, and links both named destinations. The stream stays a draft: it is not started and nothing is broadcast."
             },
@@ -86,7 +86,7 @@
               "prompt": "What's the weather going to be in Tokyo tomorrow?"
             },
             {
-              "description": "Do not trigger for video editing, which Streamloop does not do.",
+              "description": "Do not trigger for editing a video file the user has (trimming it, adding subtitles), which Streamloop does not do.",
               "prompt": "Trim the first 10 seconds off this video and add English subtitles."
             },
             {
@@ -97,7 +97,7 @@
         }
       },
       "publication": {
-        "release_notes": "First public release: the Streamloop MCP server (42 tools for streams, media, playlists, destinations and live scenes) and 12 skills for using it."
+        "release_notes": "Agents can read TypeScript declarations for each scene, write JSX with text and number children, switch graphics when an RTMP feed is ready, and share links directly to the edited resource in Studio."
       }
     }
   }
