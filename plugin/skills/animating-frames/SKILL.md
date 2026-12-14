@@ -10,15 +10,15 @@ Motion is a layer's `motion` prop plus the frame's transition. Each prop is desc
 
 ```jsx
 <Stack id="strap" x={96} y={836} padding={[20, 32]} motion={{ enter: { kind: "rise", ms: 420 }, exit: { kind: "fade", ms: 200 } }} style={{ background: "#0B0F1AE6" }}>
-  <Text id="strapName" value={controls.guestName} style={{ fontSize: 56, fontWeight: 800, color: "#FFFFFF" }} />
+  <Text id="strapName" style={{ fontSize: 56, fontWeight: 800, color: "#FFFFFF" }}>{controls.guestName}</Text>
 </Stack>
-<Number id="homeGoals" x={96} y={120} value={state.score.home} motion={{ change: "countUp" }} style={{ fontSize: 72, fontWeight: 800, color: "#FFFFFF" }} />
+<Number id="homeGoals" x={96} y={120} motion={{ change: "countUp" }} style={{ fontSize: 72, fontWeight: 800, color: "#FFFFFF" }}>{state.score.home}</Number>
 <Rect id="lead" x={96} y={240} w={state.score.home * 200} h={12} motion={{ transition: { ms: 600, ease: "out" } }} style={{ background: "#E63946" }} />
 ```
 
 - `enter` plays when the layer mounts: its frame goes on air, its condition turns true, its row is added. `exit` plays when it goes. Kinds: fade · rise (up from below) · drop (down from above) · slide (in from the left) · wipe · scale; `ms`, `delay`. A kind has one direction; there is no `from`.
 - `motion.transition` tweens a layer's position and size changes (a bound x or w, a Stack re-flowing) instead of jumping. It is not the frame's `transition` (last point).
-- `change` on a bound `value`: `swap` lifts the old text out and the new one in (480 ms), `countUp` rolls a Number to its new value (800 ms, formatted as it rolls; on a Text it does nothing — make the score a Number), `flash` pulses a highlight on change (300 ms); leave it out to cut. All three animate on air as in the preview.
+- `change` on bound Text or Number content: `swap` lifts the old text out and the new one in (480 ms), `countUp` rolls a Number to its new value (800 ms, formatted as it rolls; on a Text it does nothing — make the score a Number), `flash` pulses a highlight on change (300 ms); leave it out to cut. All three animate on air as in the preview.
 - A Ticker moves on its own: `speed` in px per second (80–160 on air, 0 holds it still); its items scroll in a loop.
 - Rows of a repeat each enter on their own; a frame can stagger its layers' entrances (the operator sets it in the frame's inspector).
 - Frame transitions: how the whole frame comes on air is its own `transition` field, next to `name` and `code` (`scene_set('frame/<id>', { merge: { transition: { kind: "fade", ms: 450 } } })`) — cut · fade · slide · wipe · dip. A take from the live panel or the script can override it for one cut.

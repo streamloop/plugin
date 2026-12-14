@@ -13,17 +13,20 @@ A **scene** (`scn_…`) is what a scene stream plays. It is made of **frames**, 
 - Paths: `element/*`, `frame/<id>`, `frame/<id>/<layer>`, `source/<kind>/<id>`, `component/<Name>`, `control/<id>`, `script/show.ts`, `script/state.ts`, `tokens`.
 - Installed with this plugin, a client may show them with a prefix (Claude Code lists `mcp__plugin_streamloop_streamloop__scene_get`, …).
 
+Share the returned `links.studio` so the user can open the scene in Studio. Keep the fragment, such as `#frame/board/title`, to open the resource you edited. If several streams share the scene, use the matching `streamId` in `links.studios`. For an unattached scene, `links.loops` opens the loops list.
+
 ## The way through
 1. The scene: `stream_get { id }` answers a scene stream's `sceneId` (null: a video stream, which doesn't become a scene; make a new one). A new one: `stream_create { name, kind: "scene" }` answers the stream and its `sceneId`.
-2. Learn the vocabulary once: `scene_get *`, then `scene_get element`, then the props of the elements you need in one call (`paths: ["element/Text", "element/Stack"]`). Props differ: a Text wraps only with `width`; a Stack places its children and ignores their x/y.
+2. Read `scene_get { sceneId, path: "types" }` for this scene's available bindings and TypeScript lookups. Batch `paths: ["types/frame", "frame/board", "element/Text"]` for declarations, existing code and element defaults. Read `values[path]` for each answer or error. For other modules use `types/component/<id>`, `types/script` or `types/derived`. Send just the code in an edit. On `CHECK_FAILED`, read `typesPath` and fix the reported lines or layers.
 3. Data first, if any: a table from a URL, a sheet or a feed (skill shaping-data). Its answer says what arrived and the columns a frame can bind.
+   Read `types/source/<id>` for one table's fields or a media source's status. Switch automatically with `{sources.studioFeed.status === "live" ? <Video source="studioFeed" w={1920} h={1080} /> : <Text>Back soon</Text>}`. RTMP returns to `waiting` on a normal disconnect.
 4. A frame: `scene_set { sceneId, path: "frame/<id>", replace: { name, description, code } }`, where `code` is one `<Frame background={…}>…</Frame>` element of layers (`Text`, `Number`, `Rect`, `Image`, `Video`, `Ticker`, `Stack`, …); later layers draw on top. The smallest one that works:
    ```jsx
    <Frame background={{ type: "solid", color: "#0B1B3A" }}>
-     <Text id="title" value="Starting soon" x={96} y={440} width={1728} style={{ fontSize: 120, fontWeight: 800, color: "#FFFFFF", textAlign: "center" }} />
+     <Text id="title" x={96} y={440} width={1728} style={{ fontSize: 120, fontWeight: 800, color: "#FFFFFF", textAlign: "center" }}>Starting soon</Text>
    </Frame>
    ```
-   Bind live values directly: `value={data.weather.rows[0].temp}`, `{controls.showCard ? <…/> : null}` (skill binding-live-data). Layout: composing-frames; a design that repeats: writing-components. A frame is the whole picture viewers get, with nothing under it: an "overlay" on a camera or video is that feed in the same frame, as its background (`{ type: "video", source: "<source id>" }`) or a Video layer under the graphics. A camera or encoder is a source first (skill handling-media).
+   Bind live values inside the tags with `<Text>{row.question}</Text>`, `<Text>Today {data.weather.rows[0].temp}°C</Text>` or `<Number format="0,0">{row.votes}</Number>`. Use `{controls.showCard ? <…/> : null}` to show a layer conditionally (skill binding-live-data). Layout: composing-frames; a design that repeats: writing-components. A frame is the whole picture viewers get, with nothing under it: an "overlay" on a camera or video is that feed in the same frame, as its background (`{ type: "video", source: "<source id>" }`) or a Video layer under the graphics. A camera or encoder is a source first (skill handling-media).
 5. Look, every time: `scene_get { sceneId, path: "frame/<id>", as: "image" }` draws it and lists `drawn` and `issues` (outside title-safe, overlapping, text too small, a bound table with no rows). Fix what it says, then stop: one or two rounds, not ten.
 6. `scene_publish { sceneId }` publishes the whole draft as it is now, edits made in the studio meanwhile included. It is refused with `SCENE_INVALID` and the problems to fix.
 7. On air: the scene stream plays the published scene. Link a destination, check and start it (skills streaming-to-destinations, running-24-7-loops); a scene stream runs at 1080p or lower. It opens on the first frame `scene_get frame/*` lists; the script or the operator takes the others to air.
@@ -38,7 +41,7 @@ A **scene** (`scn_…`) is what a scene stream plays. It is made of **frames**, 
 ## Why the answers look the way they do
 - Every write is built and checked as the studio checks it, and a refusal changes nothing. Read `errors`: each problem with its line or path. One that says "already in the draft" is not yours but must be fixed in the same set.
 - `basedOnVersionId` is optional: the `revision` from `scene_get` or from the last `scene_set` answer for that path (for a layer, its own or its frame's). With it, a resource someone changed since is refused (`CONFLICT`) instead of overwritten.
-- Code is stored formatted (props alphabetical, one per line). For a text edit copy `old` from what `scene_get` answered; `EDIT_NO_MATCH` quotes the closest line.
+- To change only the title, use `scene_set { sceneId, path: "frame/intro/title", merge: { props: { value: "Live now" } } }`. The next frame read shows `Live now` between the tags. For a code edit copy `old` from the formatted JSX that `scene_get` returned. `EDIT_NO_MATCH` quotes the closest line.
 - Positions are design pixels (1920×1080 unless the scene says otherwise) from the parent's top-left.
 
 | Code | What it means | Do |

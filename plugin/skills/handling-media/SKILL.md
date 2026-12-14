@@ -22,6 +22,20 @@ A file or playlist pauses while no on-air frame plays it; a frame change that ke
 A file source (one audio file: `scene_set('source/file/bed', { replace: { name, description, src, loop: true, volume: 15 } })`) plus `<Audio id="bed" source="bed" duck={40} />` in every frame that plays it. The same source in two frames keeps playing across the cut — no restart, nothing to script. `duck` is automatic: the bed is lowered by that % whenever a voice source in the frame speaks (voice detection); a literal number, no control, state or binding. Only a `camera` source counts as a voice today, and camera sources aren't available on Streamloop yet, so on Streamloop a bed under an rtmp, srt or rtsp feed doesn't duck: give it a low `volume` instead.
 
 ## When a feed drops
+To show alternate graphics in the same frame, read `scene_get('types/source/studioFeed')` with the feed's actual ID. RTMP becomes `live` when the first video frame is ready to show. A publisher leaving normally returns it to `waiting`. A fault can report `down`. Cover every non-live state in the other branch.
+
+```jsx
+<Frame>
+  {sources.studioFeed.status === "live" ? (
+    <Video source="studioFeed" w={1920} h={1080} />
+  ) : (
+    <Text x={96} y={96}>We’ll be right back</Text>
+  )}
+</Frame>
+```
+
+Keep the literal `Video` source in the frame so it stays active while the fallback is visible on air or cued. A status expression alone does not start the feed. A `Group` can hold a whole board in the other branch. For transitions or manual takes between frames, use `onSource` with `goFrame` and keep the feed cued or in the on-air frame.
+
 A source's `fallback` decides what its layers show after `delay` seconds without signal: `{ mode: "slate", text: "Back shortly", delay: 3 }`, `{ mode: "source", sourceId: "backupFeed", delay: 3 }`, or `{ mode: "none" }` (hide). Set it with `merge: { fallback: { … } }` on the source. Its state is at `source/<kind>/<id>/status` (live · waiting · down, with the reason; idle while no frame on air or cued names it: sources run on demand, and a take waits for them unless the frame was cued ahead); frames can read `sources.<id>.status`.
 
 ## Sound

@@ -5,11 +5,11 @@
 <Stack id="split" x={96} y={180} w={1728} h={720} direction="row" gap={24}>
   <Group id="left" w="fill" h={720} clip={true} style={{ borderRadius: 16 }}>
     <Video id="leftFeed" source="studioFeed" w={852} h={720} />
-    <Text id="leftName" x={24} y={660} value="Studio" style={{ fontSize: 32, fontWeight: 700, color: "#FFFFFF" }} />
+    <Text id="leftName" x={24} y={660} style={{ fontSize: 32, fontWeight: 700, color: "#FFFFFF" }}>Studio</Text>
   </Group>
   <Group id="right" w="fill" h={720} clip={true} style={{ borderRadius: 16 }}>
     <Video id="rightFeed" source="guestCam" w={852} h={720} />
-    <Text id="rightName" x={24} y={660} value={controls.guestName} style={{ fontSize: 32, fontWeight: 700, color: "#FFFFFF" }} />
+    <Text id="rightName" x={24} y={660} style={{ fontSize: 32, fontWeight: 700, color: "#FFFFFF" }}>{controls.guestName}</Text>
   </Group>
 </Stack>
 ```
@@ -17,12 +17,12 @@ Two `w="fill"` children share the row equally: (1728 − 24) / 2 = 852 each.
 
 ## Card wall from a table
 ```jsx
-<Text id="heading" x={96} y={72} value="Headlines" style={{ fontSize: 64, fontWeight: 800, color: "#FFFFFF" }} />
+<Text id="heading" x={96} y={72} style={{ fontSize: 64, fontWeight: 800, color: "#FFFFFF" }}>Headlines</Text>
 <Stack id="cards" x={96} y={200} w={1728} layout="grid" columns={3} gap={24}>
   {data.stories.rows.map((row) => (
     <Stack id="card" key={row.id} max={6} h={300} gap={16} padding={32} style={{ background: "#FFFFFF10", borderRadius: 24 }}>
-      <Text id="cardTitle" value={row.title} width={496} maxLines={2} style={{ fontSize: 36, fontWeight: 700, color: "#FFFFFF" }} />
-      <Text id="cardBody" value={row.summary} width={496} maxLines={4} style={{ fontSize: 24, color: "#FFFFFFA6", lineHeight: 1.35 }} />
+      <Text id="cardTitle" width={496} maxLines={2} style={{ fontSize: 36, fontWeight: 700, color: "#FFFFFF" }}>{row.title}</Text>
+      <Text id="cardBody" width={496} maxLines={4} style={{ fontSize: 24, color: "#FFFFFFA6", lineHeight: 1.35 }}>{row.summary}</Text>
     </Stack>
   ))}
 </Stack>
@@ -33,7 +33,7 @@ Column width = (1728 − 2 × 24) / 3 = 560; text width = 560 − 2 × 32 paddin
 ```jsx
 <Stack id="tickerBar" x={0} y={950} w={1920} h={76} direction="row" align="center" style={{ background: "#0B0F1AF2" }} motion={{ enter: { kind: "wipe", ms: 500 } }}>
   <Stack id="tickerLabel" h={76} justify="center" padding={[0, 28]} style={{ background: "#E63946" }}>
-    <Text id="tickerLabelText" value="BREAKING" style={{ fontSize: 30, fontWeight: 800, color: "#FFFFFF", letterSpacing: 4 }} />
+    <Text id="tickerLabelText" style={{ fontSize: 30, fontWeight: 800, color: "#FFFFFF", letterSpacing: 4 }}>BREAKING</Text>
   </Stack>
   <Ticker id="crawl" w="fill" h={76} items={data.stories.rows} field="title" speed={120} separatorColor="#E63946" style={{ fontSize: 32, fontWeight: 600, color: "#FFFFFF" }} />
 </Stack>

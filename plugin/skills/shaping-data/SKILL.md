@@ -30,7 +30,7 @@ A price card from a public quote feed:
 ```
 scene_set('source/data/nvda', { replace: { name: "NVDA quote", description: "NVIDIA's price for the market card", connector: "json",
   url: "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?interval=1d&range=1d", pick: "chart.result[0].meta", refreshSeconds: 15 } })
-<Text id="price" value={number(data.nvda.rows[0].regularMarketPrice, "0,0.00")} … />
+<Text id="price" …>{number(data.nvda.rows[0].regularMarketPrice, "0,0.00")}</Text>
 ```
 
 ## An MCP server
@@ -52,10 +52,12 @@ Stripe, with a sign-in: ask the operator to add it (Sources → Add → MCP serv
 ```
 scene_set('source/data/revenue', { replace: { name: "Stripe charges", description: "The last ten charges, for the revenue ticker", connector: "mcp", url: "https://mcp.stripe.com",
   headers: { Authorization: /* the reference you read, unchanged */ }, tool: "stripe_api_read", args: { stripe_api_operation_id: "GetCharges", parameters: { limit: 10 } }, pick: "data", refreshSeconds: 60 } })
-<Text value={number(data.revenue.rows[0].amount / 100, "0,0.00")} … />   // amounts are in the currency's minor unit
+<Text …>{number(data.revenue.rows[0].amount / 100, "0,0.00")}</Text>   // amounts are in the currency's minor unit
 ```
 
 ## A formula
+Read `scene_get('types/derived')` for `derive` and the available input IDs, row fields, controls and state. For one table's output, read `scene_get('types/source/<id>')`. A formula's reference uses its saved output schema. If fields are missing, inspect `scene_get('source/derived/<id>/rows')` before binding them.
+
 A pure TypeScript function of declared inputs; it re-runs when one changes. It is also how a fetched table takes a new shape — typed from the inferred columns, nested ones too.
 ```
 scene_set('source/derived/topStories', { replace: { name: "Top stories", description: "The first three headlines, for the ticker",

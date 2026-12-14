@@ -6,13 +6,15 @@ description: "Writes reusable components for a Streamloop scene through the Stre
 
 > With the Streamloop MCP: a scene is reached by its id, `sceneId` (`scn_…`): `stream_get` answers it for a scene stream, and `stream_create { name, kind: "scene" }` makes a new one. Every `scene_*` tool takes it. A call written `scene_get('frame/intro', { as: 'image' })` is `scene_get { sceneId, path: "frame/intro", as: "image" }`, and `scene_set('frame/intro', { replace: … })` is `scene_set { sceneId, path: "frame/intro", replace: … }`: `replace` is the whole resource, `merge` only the fields to change (a merge patch, or one text edit `{ old, new }`). To have a change refused when someone edited the resource meanwhile, add `basedOnVersionId`: the `revision` you read. Every set changes the draft only; `scene_publish { sceneId }` puts the whole draft on air at once on every stream that plays the scene, so tell the user what will change first. Starting one from nothing: skill building-scenes.
 
+Read `scene_get('types/component')` for JSX, helpers and hooks in a new component. When editing, read `scene_get { sceneId, paths: ["types/component/NameTag", "component/NameTag"] }` with the actual component ID to get its generated `Props` alongside the code. A component reads a feed with `useSource("studioFeed").status`. A frame reads `sources.studioFeed.status`.
+
 **Component or web page?** A component is the show's own elements composed into one, drawn by the channel itself: crisp at any size, cheap on air, bound and animated like any layer, placed with `x`/`y`/`w`/`h`, reusable on every frame. A web page (skill coding-web-pages) is a browser rendering React, Tailwind and SVG inside a layer: heavier, and only for what elements can't draw. Default to a component; reach for a web page when the design needs CSS effects, SVG, charts, canvas or complex choreography, or the user asks for HTML or React.
 
 ```
 scene_set('component/NameTag', { replace: {
   description: "The guest's name and title on a dark card",
   props: { name: { type: "string", default: "Guest", description: "Big line" }, title: { type: "string", default: "Title", description: "Small line" } },
-  tsx: "export default function NameTag(p: Props) {\n  return <Stack direction=\"column\" gap={4} padding={[16, 24]} style={{ background: \"#111827\", borderRadius: 16 }}>\n    <Text value={p.name} prop=\"name\" style={{ fontSize: 44, fontWeight: 800, color: \"#FFFFFF\" }} />\n    <Text value={p.title} prop=\"title\" style={{ fontSize: 22, color: \"#9CA3AF\" }} />\n  </Stack>\n}"
+  tsx: "export default function NameTag(p: Props) {\n  return <Stack direction=\"column\" gap={4} padding={[16, 24]} style={{ background: \"#111827\", borderRadius: 16 }}>\n    <Text prop=\"name\" style={{ fontSize: 44, fontWeight: 800, color: \"#FFFFFF\" }}>{p.name}</Text>\n    <Text prop=\"title\" style={{ fontSize: 22, color: \"#9CA3AF\" }}>{p.title}</Text>\n  </Stack>\n}"
 } })
 ```
 - `props`: name → JSON Schema with a `default` and a `description`; colours `{ type: "string", format: "color" }`.

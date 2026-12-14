@@ -43,15 +43,28 @@ Scenes, the same way (a live show instead of a video loop):
 | `handling-media` | cameras, encoders, files, web pages, fallbacks, sound |
 | `coding-web-pages` | a web page written as a layer |
 
-**For a developer's coding agent**, without the MCP:
+Each skill is in `plugin/skills/<name>/SKILL.md`.
 
-| Skill | For |
-|---|---|
+## Editing a live scene
 
-Each skill is `plugin/skills/<name>/SKILL.md`.
+Read `scene_get { sceneId, path: "types" }` to discover the scene’s inputs, frames and components. To edit a frame named `board`, fetch its code and TypeScript declarations together with `scene_get { sceneId, paths: ["frame/board", "types/frame"] }`. Use `values["types/frame"].declarations` for the JSX props, bindings and available helpers. The response includes compiler settings and examples.
 
-## Where they come from
+For an RTMP input named `studioFeed`, the frame can show a message until the first picture is ready.
 
-Eight of the scene skills are the same ones Streamloop's studio assistant reads, generated from the studio's source (`studio/src/ai/skills` in `streamloop/live-scene`); the other five are written for agents outside the studio. A release of the studio copies `plugin/streamloop` there into `plugin/` here. Issues and suggestions are welcome here; the text itself is fixed at the source.
+```jsx
+<Frame>
+  {sources.studioFeed.status === "live" ? (
+    <Video source="studioFeed" w={1920} h={1080} />
+  ) : (
+    <Text x={96} y={96}>We’ll be right back</Text>
+  )}
+</Frame>
+```
+
+Use the `links.studio` URL returned with an edit to open the result in Studio. Keep the fragment so the editor selects the resource. If the scene belongs to multiple streams, use the matching entry in `links.studios`.
+
+## Where the skills come from
+
+Eight of the twelve skills come from the same source as Streamloop’s Studio assistant. Four are written for external agents. The release copies `plugin/streamloop` from `streamloop/live-scene` into `plugin/` here. Issues and suggestions are welcome in this repository. We maintain the text in the source repository.
 
 Docs: https://streamloop.app/docs · MCP reference: https://streamloop.app/docs/api-reference/mcp/overview
