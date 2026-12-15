@@ -79,7 +79,9 @@ This frame displays a feed named `studioFeed` once it has a picture. The operato
 </Frame>
 ```
 
-Use `scene_get` with `as: "image"` to preview the frame. For motion, follow `links.studio` and choose **Present** in Studio. Keep the link fragment to select the resource. If several streams share a scene, choose the matching entry in `links.studios`. Review all affected streams before publishing.
+Use `scene_preview` with the scene ID and `path: "frame/board"` to display the original PNG in a compatible chat. Add `state: "published"` for the latest publication or `revision` for an earlier one. Clients can also request an image with `scene_get` and `as: "image"`.
+
+For motion, follow `links.studio` and choose **Present** in Studio. Keep the link fragment to select the resource. If several streams share a scene, choose the matching entry in `links.studios`. Review all affected streams before publishing.
 
 ## Source and support
 

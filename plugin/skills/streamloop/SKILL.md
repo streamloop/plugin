@@ -27,6 +27,7 @@ Use `stream_create { name, kind }` for a new draft. A stream keeps its kind. If 
 - Keep a draft off air unless the user approves broadcasting. Before starting, scheduling, changing a live stream or public metadata, cancelling, overwriting existing work or deleting anything, summarize the target, effects and any credit use and obtain explicit confirmation. Check shared scenes for other affected streams. Publishing a scene can immediately change what viewers see.
 - After a write, read back the result. Inspect the current state before retrying a create, import or publish that timed out. A `PARTIAL_FAILURE` may mean part of the change already happened.
 - Share the relevant link returned in `links`. Prefer `studio` for a scene, `playlist` or `youtube` for that settings tab, `stream` for a loop, `library` for media or `loops` for the overview.
+- To show a frame, use `scene_preview` with one `frame/<id>` path and the requested draft or published revision. Return the original image with the Studio link. If the client cannot display the PNG, explain that limitation and share the link. Never reconstruct a frame from its description.
 
 ## Credits and quality
 
