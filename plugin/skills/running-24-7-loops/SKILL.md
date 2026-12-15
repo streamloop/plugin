@@ -1,25 +1,29 @@
 ---
 name: running-24-7-loops
-description: "Sets up and runs a Streamloop video stream with its MCP: importing or uploading videos and music, filling and reordering its playlists, shuffle and custom play orders, scheduling (once, daily, weekly, restart every N hours), starting and stopping, changing what a live stream plays without going off air, and finding out why a stream won't start or stopped. Use when someone wants a lofi or ambience channel, an always-on stream, \"loop these videos to YouTube\", \"add this clip to my stream\", \"stream every weekday at 9\", \"never two songs from the same artist in a row\", or asks why their stream isn't live."
+description: "Manage a Streamloop video loop, its media library, playlists, play order, schedule and readiness. Use for Streamloop imports, uploads, troubleshooting and live changes. Standalone file editing and subtitles are outside this workflow."
 ---
 # Running 24/7 loops
 
 A **stream** (`stream_…`) loops its **video playlist**, with an optional **audio playlist** under it, to its **destinations**, now or on a schedule. It spends the workspace's credits while it runs.
 
-## Setting one up, in order
-1. `stream_create { name, kind: "pre_recorded" }` answers its `id`, `videoPlaylistId` and `audioPlaylistId` (both empty). Then `stream_update { id, quality: "q_1080p", framerate: "f_30", streamDuration: 0 }`. `streamDuration` is seconds after which a run stops by itself; `0` runs until stopped, which a 24/7 stream needs (`stream_get` shows the current value).
-2. Media in, one of two ways. Reuse what the workspace has first: `upload_list { name?, type? }`.
-   - **A link** (a YouTube, Vimeo or Twitch page, or a direct file link): `upload_import_from_url { url }` (`maxHeight` to cap the quality, near the stream's; `startSeconds`/`endSeconds` to import part of a video page). It answers the media `id` (`obj_…`) at once and imports in the background: `upload_get_import_job_state { id }` until `ready` is true, or `error` says why not.
-   - **A file on the user's machine**: `upload_get_upload_url { name, type: "video" | "audio" | "image", mimeType, fileSize }` answers `id` and `uploadUrl`. PUT the whole file to `uploadUrl` with `Content-Type` equal to `mimeType` (do it yourself if you can make HTTP requests; otherwise give the user the URL and the header). There is no completion call: processing starts once the file has arrived, and `upload_get_import_job_state` shows `awaiting_upload` until then. Over 5 GB: `multipart: true` answers `partSize` and one URL per part; PUT each part, then `upload_get_import_job_state` assembles the file once every part is there.
+## Set up a stream or edit an existing one
+
+For an existing stream, look it up by name with `stream_list`, then get the exact video or audio playlist ID from `stream_get`. A readiness question needs only `stream_preflight_check { streamId }` and an explanation of the returned issues. Leave the stream unchanged. For edits, use only media the user has permission to import and broadcast. Respect provider terms and access controls. Never ask for private links, credentials or bypasses.
+
+1. For a new loop, `stream_create { name, kind: "pre_recorded" }` returns `id`, `videoPlaylistId` and `audioPlaylistId`. Set quality and frame rate with `stream_update { id, quality: "q_1080p", framerate: "f_30", streamDuration: 0 }`. Zero duration runs until stopped.
+2. Look for an existing copy with `upload_list { name?, type? }` and check the target playlist before importing again. Media preparation can use workspace credits.
+   - **Public URL**. Call `upload_import_from_url { url }` for an authorized file or supported page. Use `maxHeight` if requested. Some video pages accept `startSeconds` and `endSeconds`. Direct links import the whole file. Poll `upload_get_import_job_state { id }` for `ready` or a failure. URL imports finish automatically.
+   - **Local file**. If the client has a secure way to transfer the file, request `upload_get_upload_url { name, type, mimeType, fileSize }` with its exact byte count. PUT the file to `uploadUrl` with the matching Content-Type. For multipart uploads, PUT contiguous parts in order using `partSize` and the remaining bytes for the final part. Keep signed URLs out of messages, logs and documents. When secure transfer is unavailable, have the user upload through the Streamloop library and find the result with `upload_list`.
+   - **Finish a direct upload**. After all PUTs call `upload_complete { id }`. If still `awaiting_upload`, verify the declared size and individual PUTs before retrying. Incomplete or mismatched multipart files stay pending. Oversized completed objects can be rejected and deleted. While processing, use read-only `upload_get_import_job_state`. Stop on failure and explain the reported reason.
 3. Fill the playlist: `playlist_patch { playlistId, patch }`, a JSON Patch over the document `playlist_get { id }` answers (`version`, `items: [{ id, objectId, name, duration }]`). One operation per change:
    - add: `{ op: "add", path: "/items/-", value: { objectId: "obj_…" } }` (end) or `/items/<index>`;
    - remove: `{ op: "remove", path: "/items/<index>" }`;
    - reorder: `{ op: "move", from: "/items/<index>", path: "/items/<index>" }`;
    - swap media in place: `{ op: "replace", path: "/items/<index>", value: { objectId } }`;
    - guard: `{ op: "test", path: "/version", value: <version from playlist_get> }` first refuses the patch if someone edited the playlist since you read it.
-   Indexes are the playlist as it was read at the start of the call; all operations apply or none. Music under the videos goes in the audio playlist the same way.
+   Always put the version check first. Operations apply in sequence as one atomic patch. Read back the playlist and verify the intended order. On `CONFLICT`, read it again before preparing a new patch.
 4. A destination: skill streaming-to-destinations, then `stream_add_output { streamId, destinationId }`.
-5. `stream_preflight_check { streamId }` lists every blocking issue with its fix (no destination, empty playlist, media still being analyzed, missing YouTube settings, not enough credits). Then `stream_start { streamId }`, or a schedule. A refused start is `STREAM_NOT_READY` with the same issues. An accepted one is live within about a minute: `stream_get` shows `state` (`preparing`, `activating`, then `active`).
+5. `stream_preflight_check { streamId }` lists every blocking issue with its fix (no destination, empty playlist, media still being analyzed, missing YouTube settings, not enough credits). Only after explicit confirmation, use `stream_start { streamId }` or schedule a broadcast. A refused start is `STREAM_NOT_READY` with the same issues. An accepted one is live within about a minute: `stream_get` shows `state` (`preparing`, `activating`, then `active`).
 
 ## Schedules (the rules that bite)
 `stream_schedule { streamId, startAt, endAt? | durationSeconds?, repeat?, days?, restartGapSeconds? }` replaces any schedule the stream had.
@@ -42,7 +46,8 @@ A running stream keeps the playlist it started with. `playlist_patch` with `live
 - `stream_remove { id }` deletes a stopped stream with its playlists (media stays); `upload_remove { id }` deletes media no playlist uses.
 
 ## When it won't start, or stopped
-`stream_preflight_check` before a start; afterwards `stream_get`: a failing or failed stream has `problem` with the `reason` and what to do. Short of credits: `account_get` shows the balance, and the user adds credits in the Streamloop dashboard. Errors carry a code (`STREAM_LIVE`, `IN_USE`, `CONFLICT`): act on it.
+`stream_preflight_check` before a start; afterwards `stream_get`: a failing or failed stream has `problem` with the `reason` and what to do. If credits are insufficient, `account_get` shows the balance and usage. Explain the limitation without offering a purchase. Errors carry a code (`STREAM_LIVE`, `IN_USE`, `CONFLICT`): act on it.
 
 ## Before acting
-`stream_start`, `stream_schedule`, `stream_stop` and `playlist_patch` with `live: true` change what the public sees; `stream_remove` and `upload_remove` can't be undone. Say what will happen and get the user's yes first.
+
+Confirm the stream, destinations, timing and credit use before a start, stop, schedule, cancellation or `live: true` edit. Explain the effect and obtain approval before removing or overwriting content. If the user only wants to prepare a draft, keep it off air and unscheduled.

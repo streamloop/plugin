@@ -1,12 +1,12 @@
 {
   "name": "streamloop",
   "owner": { "name": "Streamloop", "url": "https://streamloop.app" },
-  "description": "Streamloop for agents: 24/7 streams, multistream and live scenes, through the Streamloop MCP server.",
+  "description": "Build live scenes, arrange 24/7 video playlists and manage broadcasts in your Streamloop workspace.",
   "plugins": [
     {
       "name": "streamloop",
       "source": "./plugin",
-      "description": "Run 24/7 streams and build live scenes on Streamloop: its MCP server and the skills its studio assistant uses."
+      "description": "Connect your workspace and use twelve skills to preview scenes, organize media and manage broadcasts."
     }
   ]
 }

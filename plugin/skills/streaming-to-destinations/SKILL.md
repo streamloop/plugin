@@ -1,28 +1,28 @@
 ---
 name: streaming-to-destinations
-description: "Connects a Streamloop stream to where it is watched, with its MCP: a YouTube channel signed in with Google or by stream key, Twitch, Facebook, Kick, X, TikTok, LinkedIn, Telegram or any RTMP server; sends one stream to several at once and turns one off while live; sets the YouTube broadcast's title, description, privacy, category and thumbnail; fixes a destination that stopped working. Use when someone with a Streamloop stream says \"put it on YouTube\", \"also send it to Twitch\", \"stream to two platforms\", \"my YouTube stopped\", \"change the title or thumbnail\", \"how many viewers\", or pastes a stream key."
+description: "Link saved destinations to a Streamloop stream, explain private RTMP setup, connect YouTube with Google, check a broadcast or change its metadata. Use when managing Streamloop outputs. Skip channel-wide analytics, standalone video editing and unrelated platform questions."
 ---
 # Streaming to destinations
 
-A **destination** (`dest_…`) is where a stream's output goes. One stream publishes to up to 5 at once, at most one YouTube channel, all from one encode.
+A destination is a saved connection with a `dest_…` id. A stream supports up to five destinations, including at most one YouTube channel connected via OAuth. Disabled outputs count toward the limit.
 
-## Making one: never guess an address
-Start with `destination_connection_hints { platform }` (`youtube`, `twitch`, `facebook`, `x`, `kick`, `tiktok`, `linkedin`, `telegram`, `other`): the exact ingest URL, where the user finds their stream key, and the platform's limits. A wrong host is a stream that never connects.
-- **YouTube, signed in with Google** (title, privacy, thumbnail and viewer numbers from here): `destination_create_youtube_oauth {}` answers a Google consent URL and the channels already authorized. The user opens the URL and approves (an assistant can't); call it again to see the channel, then `destination_create_youtube_oauth { channelId, name? }` with the `channelId` from that answer, not a channel URL or handle.
-- **A stream key** (Twitch, Facebook, Kick, X, TikTok, Telegram, YouTube by key, any server): `destination_create_rtmp { name, rtmpUrl, rtmpKey }` with `rtmpUrl` from the hints. The key is stored encrypted and never read back. A YouTube key carries video only: nothing about the broadcast can be set through it.
-- `destination_list { kind?, name? }` shows the workspace's destinations and their status.
+## Find or connect a destination
 
-## Putting it on a stream
-- `stream_add_output { streamId, destinationId }`, on a stopped stream. Refusals name the reason: `STREAM_LIVE`, `DESTINATION_LIMIT` (5), `YOUTUBE_DESTINATION_LIMIT` (a second channel), `DESTINATION_DUPLICATE`, `DESTINATION_INCOMPATIBLE` (the stream's quality or codec can't reach it).
-- While live the only change is taking one of several off: `stream_toggle_output { streamId, destinationId, enabled: false }`; the others stay up. Not the last one (`LAST_DESTINATION`: stop the stream instead). Turning one back on, adding or unlinking (`stream_remove_output`) waits for a stopped stream: `stream_stop`, the change, `stream_start` is about a minute off air, so say so and get a yes first. Nothing here is timed: "YouTube off for an hour" is a disable now and, in an hour, a stop, enable and start.
-- `stream_get { id }` lists each output with its `state` and why it is off.
+1. Start with `destination_list { kind?, name? }`. Match the requested name and status. Clarify ambiguous names before editing or linking. For existing outputs, inspect `stream_get { id }` first and skip duplicates.
+2. For a new connection, `destination_connection_hints { platform }` gives provider instructions, public ingest endpoints where available and platform limits. Supported names include `youtube`, `twitch`, `facebook`, `x`, `kick`, `tiktok`, `linkedin`, `telegram` and `other`.
+3. For YouTube, `destination_create_youtube_oauth {}` returns a consent link and available channels. The user approves in Google. Refresh the list, confirm the intended channel and call `destination_create_youtube_oauth { channelId, name? }` with the returned channel ID. When authorization expires, have the user reconnect through consent.
+4. For RTMP, the user opens the loop in the Streamloop dashboard and chooses **Add destination**. They enter or rotate connection details there. Never ask for, repeat, store or send private ingest addresses, passwords or stream keys through chat or MCP. If a key has been shared in chat, recommend rotating it privately. Once saved, find the destination again by name.
 
-## Keeping destinations working
-- A YouTube connection whose permission expired or was withdrawn: `destination_create_youtube_oauth {}` again; the user approves, and the same destination works again.
-- The platform rotated the key: `destination_update { id, rtmpKey }` (a live stream uses it after a restart). `destination_update { id, name }` renames; `destination_remove { id }` removes a destination from the workspace.
+## Link and verify
 
-## The YouTube broadcast
-With a channel signed in with Google linked: `stream_update_youtube_broadcast_settings { id, title, description, privacy, madeForKids, category, tags, … }`. `madeForKids` is required by YouTube before a start: ask the user, never assume. A custom thumbnail is an uploaded image (`upload_get_upload_url` with `type: "image"`) as `thumbnailSource: "custom", thumbnailObjectID`. `scheduleOnYoutubeWhenScheduled` shows the broadcast as upcoming on the channel; after reconnecting the channel, `retryMirror: true` copies the schedule to YouTube again. While live, `stream_get` answers the viewer numbers (`youtubeLiveStats`). `stream_update { id, runBackupStream: true }` also publishes to YouTube's backup ingest.
+On a stopped stream, use `stream_add_output { streamId, destinationId }` once for each requested destination. Check `stream_get` for the saved outputs and their enabled states. Linking leaves a draft off air. Respect any instruction to keep it that way. A preflight checks configuration and cannot prove that a remote receiver accepts video.
 
-## Cost
-Each destination after the first adds a flat fee per 30 days, by resolution, charged while the stream is live; `account_get` shows the balance and burn rate.
+`destination_update { id, name }` renames a saved destination. `stream_remove_output` unlinks one output. `destination_remove { id }` archives the destination in the workspace. Explain the scope and confirm before renaming, unlinking or removing.
+
+During a broadcast, `stream_toggle_output { streamId, destinationId, enabled: false }` takes one of several outputs off air immediately. Disabling the last one is refused. Adding, enabling or unlinking an output requires a stopped stream. Explain any interruption and obtain approval before changing live output, stopping or restarting a broadcast.
+
+## YouTube broadcasts
+
+Use `stream_update_youtube_broadcast_settings` for an OAuth-linked channel. Confirm the title, privacy, audience and any public changes before writing. Ask the user for `madeForKids` when needed. For a thumbnail, use a ready image from the library with `thumbnailSource: "custom"` and `thumbnailObjectID`. See running-24-7-loops for private uploads. `scheduleOnYoutubeWhenScheduled` can make a scheduled broadcast visible as upcoming. After reconnection, `retryMirror: true` retries the mirrored schedule. During a stream, `stream_get` reports `youtubeLiveStats` when available.
+
+Additional outputs and a backup stream can increase credit usage. Use `account_get` for current usage and balance.

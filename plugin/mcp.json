@@ -3,16 +3,7 @@
   "mcpServers": {
     "streamloop": {
       "type": "streamable-http",
-      "url": "https://mcp.streamloop.app/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": { "mode": "dcr" },
-            "registrationUrl": "https://auth.streamloop.app/api/auth/oauth2/register"
-          }
-        }
-      }
+      "url": "https://mcp.streamloop.app/mcp"
     }
   }
 }

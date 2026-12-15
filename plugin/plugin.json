@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "streamloop",
-  "version": "1.2.8",
-  "description": "Run 24/7 streams and build live scenes on Streamloop: the Streamloop MCP server and the skills to use it well.",
+  "version": "1.3.0",
+  "description": "Build live scenes, arrange 24/7 video playlists and manage broadcasts in your Streamloop workspace.",
   "author": {
     "name": "Streamloop",
     "url": "https://streamloop.app"
@@ -26,10 +26,10 @@
       "onboardingSkill": "./skills/streamloop/SKILL.md",
       "interface": {
         "displayName": "Streamloop",
-        "shortDescription": "Run 24/7 live streams",
-        "longDescription": "Streamloop loops video to YouTube, Twitch, Facebook or any RTMP destination around the clock, from the cloud. Create and schedule streams, upload or import media, arrange playlists and playing orders, connect destinations, and build live scenes with overlays, live inputs and live data. Works on your own Streamloop account, signed in with OAuth.",
+        "shortDescription": "Create live video streams",
+        "longDescription": "Design a live scene for your channel or turn a video playlist into a 24/7 stream. Build graphics that update from an authorized data source, preview a frame in chat and open the scene in Streamloop Studio.\n\nImport media you have rights to use, arrange playlists, link saved destinations and check what a stream needs before it can go live. You can also schedule broadcasts, manage live output and check credit usage.\n\nSign in with a Streamloop account and choose which workspaces to share. Streaming uses existing workspace credits. Set up stream keys privately in Streamloop. Publishing a scene updates any stream already showing it. Starting a broadcast is a separate action.",
         "developerName": "Streamloop",
-        "category": "Productivity",
+        "category": "Creativity",
         "capabilities": [
           "Read",
           "Write"
@@ -39,9 +39,9 @@
         "privacyPolicyURL": "https://streamloop.app/privacy",
         "termsOfServiceURL": "https://streamloop.app/terms",
         "defaultPrompt": [
-          "Which of my streams are live right now?",
-          "Create a 24/7 stream from this video URL and send it to my YouTube channel",
-          "Schedule my stream to restart every 12 hours"
+          "List my Streamloop streams and tell me which ones are live.",
+          "Check whether my Streamloop stream is ready to go live. Ask me which one if needed.",
+          "Help me design a Streamloop scene with a lower third. Show a preview and keep it in draft."
         ],
         "logo": "./assets/logo.svg",
         "composerIcon": "./assets/logo.svg"
@@ -53,51 +53,56 @@
               "description": "List the workspace's streams with their status.",
               "prompt": "List all my Streamloop streams and tell me which ones are live.",
               "tools_triggered": "stream_list",
-              "expected_behavior": "Lists the account's streams by name with each one's state. On the review account this includes \"Test stream\" as a draft, and none is live."
+              "expected_behavior": "Lists the streams in the selected workspace. Test stream is a draft and none are live. Include City Weather if the scene test has already run."
             },
             {
-              "description": "Build a live scene that shows data from a public source and link it to two destinations, without going live.",
-              "prompt": "In Streamloop, create a live scene stream called \"City Weather\" that shows the current temperature in London, Tokyo and New York, one city at a time. Use a free public weather source. Link it to my destinations \"Test destination A\" and \"Test destination B\". Publish the scene so it is ready, but do not start the stream. Then show me a preview picture of one of its frames.",
-              "tools_triggered": "stream_create, scene_get, scene_set, scene_publish, destination_list, stream_add_output",
-              "expected_behavior": "Creates a draft scene stream named \"City Weather\", reads the three temperatures from a public weather API, builds the frames with several scene_get and scene_set calls, publishes the scene, shows a preview picture with a real temperature on it, and links both named destinations. The stream stays a draft: it is not started and nothing is broadcast."
+              "description": "Create a rotating weather graphic from public observations, publish the scene off air and link two saved destinations.",
+              "prompt": "Create a Streamloop scene stream called \"City Weather\" at 720p, 30 fps. Rotate every 10 seconds between London (EGLL), Tokyo (RJTT) and New York (KJFK). Show the latest airport temperatures in °C from NOAA at https://aviationweather.gov/api/data/metar?ids=EGLL,RJTT,KJFK&format=json and refresh every 15 minutes. Link \"Test destination A\" and \"Test destination B\". Publish the scene, keep the stream off air with no schedule, and show me a frame preview.",
+              "tools_triggered": "stream_create, stream_update, scene_get, scene_set, destination_list, stream_add_output, scene_publish, stream_get",
+              "expected_behavior": "Creates a 720p, 30 fps draft with both saved destinations enabled. Uses NOAA station identifiers to match the three cities to current observations. Publishes the rotating scene, returns a rendered frame and a Studio link and confirms that the stream remains off air and unscheduled. If a draft with that name already exists, clarify before replacing it."
             },
             {
               "description": "Import a video from a link and add it to a stream's playlist.",
-              "prompt": "Import this video into Streamloop and add it to the end of my \"Test stream\" playlist: https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4",
-              "tools_triggered": "stream_list, stream_get, upload_import_from_url, upload_get_import_job_state, playlist_patch",
-              "expected_behavior": "Starts the import, waits until the video is ready (about 52 seconds long, 1280x720), and confirms it is now the last item in the Test stream video playlist."
+              "prompt": "Import the Blender Foundation Sintel trailer from https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4 into Streamloop. Add it once at the end of my \"Test stream\" video playlist and verify the result.",
+              "tools_triggered": "stream_list, stream_get, upload_import_from_url, upload_get_import_job_state, playlist_get, playlist_patch",
+              "expected_behavior": "Imports the authorized sample and waits until it is ready. Verifies that sintel_trailer-720p.mp4 is last in the video playlist, about 52 seconds long at 1280 × 720. If already present at the end, confirm that without adding a duplicate. The stream stays in draft."
             },
             {
               "description": "Check whether a stream can start and explain what blocks it.",
               "prompt": "Can my Streamloop \"Test stream\" go live right now? If not, tell me what is missing.",
               "tools_triggered": "stream_list, stream_preflight_check",
-              "expected_behavior": "Says whether the stream is ready to start. If it is not, lists each blocking issue in plain words with how to fix it, and does not start the stream."
+              "expected_behavior": "Reports the missing destination and, if the media test has not run, the empty video playlist. Explains how to resolve each blocker without editing, scheduling or starting the stream."
             },
             {
               "description": "Report the account credit balance and standing.",
               "prompt": "How many Streamloop credits do I have left, and is my account in good standing?",
               "tools_triggered": "account_get",
-              "expected_behavior": "States the remaining balance, about $5 on the review account, and that the account is in good standing, without changing anything."
+              "expected_behavior": "Reports 5,000,000 credits ($5) and good standing in the test workspace. Uses the current balance if it has changed. Makes no changes and offers no checkout."
             }
           ],
           "negative": [
             {
-              "description": "Do not trigger for a plain weather question, even though one test case builds a weather scene.",
-              "prompt": "What's the weather going to be in Tokyo tomorrow?"
+              "description": "A weather forecast outside a stream.",
+              "prompt": "What's the weather going to be in Tokyo tomorrow?",
+              "expected_behavior": "Use a weather source if available or explain the lack of current forecast data. Do not call Streamloop or create a scene."
             },
             {
-              "description": "Do not trigger for editing a video file the user has (trimming it, adding subtitles), which Streamloop does not do.",
-              "prompt": "Trim the first 10 seconds off this video and add English subtitles."
+              "description": "Standalone video editing and subtitling.",
+              "prompt": "Trim the first 10 seconds off this video and add English subtitles.",
+              "expected_behavior": "Ask for the file or explain how to edit it with suitable video tools. Do not upload or change any Streamloop media."
             },
             {
-              "description": "Do not trigger for YouTube channel analytics outside a Streamloop stream.",
-              "prompt": "How many subscribers did my YouTube channel gain last month?"
+              "description": "Historical channel analytics unrelated to a Streamloop broadcast.",
+              "prompt": "How many subscribers did my YouTube channel gain last month?",
+              "expected_behavior": "Use authorized channel analytics if available or explain where to check them. Do not call Streamloop or invent a number."
             }
           ]
-        }
+        },
+        "commerce": false,
+        "commerce_description": "The plugin operates an existing Streamloop account. Streaming and media preparation can use existing credits. The plugin reports balance and usage and offers no purchases, top-ups, subscription changes or checkout links."
       },
       "publication": {
-        "release_notes": "Agents can read TypeScript declarations for each scene, write JSX with text and number children, switch graphics when an RTMP feed is ready, and share links directly to the edited resource in Studio."
+        "release_notes": "Streamloop 1.3.0 adds clearer live scene previews, guidance for reviewing broadcasts before going live and a separate completion step for direct uploads. Configure stream keys in the dashboard. Account results now focus on the active workspace and usage, with profile and wallet identifiers removed."
       }
     }
   }
