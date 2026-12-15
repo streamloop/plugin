@@ -1,55 +1,73 @@
-# Streamloop skills
+# Streamloop
 
-Skills that teach an AI agent to run [Streamloop](https://streamloop.app): 24/7 video loops, streaming to YouTube, Twitch and any RTMP platform (one stream to up to 5 at once), and live scenes, graphics, data and cameras built and taken to air. They work with the Streamloop MCP server at `https://mcp.streamloop.app/mcp` (OAuth, sign in as yourself) and, for code, the REST and Scenes APIs.
+Use [Streamloop](https://streamloop.app) to turn a playlist into a 24/7 broadcast or design a scene with changing graphics and live data. The plugin connects your assistant to the hosted Streamloop MCP server and includes twelve skills. Start with a draft, check the preview and pick the saved destinations you want to use.
 
 ## Install
 
-Any agent that reads skills:
+### Codex CLI
 
-```bash
-npx skills add streamloop/plugin
+```sh
+codex plugin marketplace add streamloop/plugin
+codex plugin add streamloop@streamloop
 ```
 
-Claude Code, which also adds the MCP server:
+Start a fresh session and connect Streamloop when prompted. Check the installed version with `codex plugin list`.
+
+### Claude Code
 
 ```text
 /plugin marketplace add streamloop/plugin
 /plugin install streamloop@streamloop
 ```
 
-Only the MCP server, no skills: `claude mcp add --transport http streamloop https://mcp.streamloop.app/mcp`, or add `https://mcp.streamloop.app/mcp` as a connector in Claude, ChatGPT or Cursor.
+Open `/mcp`, select Streamloop and sign in.
+
+### Other clients
+
+For a remote MCP connection in a compatible client, use `https://mcp.streamloop.app/mcp` and OAuth. In [ChatGPT Plugins](https://chatgpt.com/plugins), accounts with custom MCP access can choose **Add custom MCP server**. Use dynamic client registration if asked. A direct connection gives the client the hosted tools. The plugin also supplies the skills in this repository.
+
+For clients that load skills separately, run `npx skills add streamloop/plugin` and connect the server in the client’s settings.
+
+## Authorize your workspace
+
+Sign in through the Streamloop window. Review the application, permissions and workspace names before choosing **Allow**. Anyone using the same connection in another chat shares its active workspace. Change or revoke access in **Connected Apps** in Streamloop.
+
+- **Read** covers workspaces, streams, scenes, saved destinations, media, playlists, credits and usage. Switching between approved workspaces changes the connection’s selection.
+- **Write** includes edits, publication, scheduling, starting and stopping streams. Some writes can replace content or remove a saved destination.
+- **Destructive** also permits deleting streams or uploads and unlinking destinations. Confirm the affected items and the consequences before approving a change.
+
+Keep passwords, stream keys and camera credentials out of chat. Add RTMP destinations privately in the dashboard with **Add destination**. A stream can have up to five saved destinations, including one managed YouTube channel. Review the destination and visibility before broadcasting. Streaming and media preparation can use existing credits. The plugin can report usage and cannot buy credits or change a subscription.
+
+## Try it
+
+- “List my Streamloop streams and tell me which ones are live.”
+- “Check whether my Streamloop stream is ready to go live. Ask me which one if needed.”
+- “Help me design a Streamloop scene with a lower third. Show a preview and keep it in draft.”
+
+A readiness check covers the Streamloop configuration. Confirm that your receiving platform is set up separately. A published scene updates any running stream that uses it. Starting a broadcast requires a separate action. Revoking access leaves saved content and running or scheduled streams in place.
 
 ## Skills
 
-Read `streamloop` first: what Streamloop is, which kind of stream fits, the way to live, credits and the connection's workspace, and which skill comes next.
+| Skill | Use it to |
+| --- | --- |
+| `streamloop` | Check access, choose a workspace and read credit usage |
+| `running-24-7-loops` | Import a video, arrange a playlist or check a schedule |
+| `streaming-to-destinations` | Link saved destinations and manage YouTube settings |
+| `building-scenes` | Build and preview a draft, publish it or roll back a revision |
+| `composing-frames` | Position text, pictures and layers |
+| `animating-frames` | Animate changes and transitions |
+| `shaping-data` | Read authorized data and arrange rows with formulas |
+| `binding-live-data` | Show changing values, controls and time in a frame |
+| `writing-components` | Reuse a lower third, scoreboard or card |
+| `scripting-the-show` | Time frame changes and respond to events |
+| `handling-media` | Arrange feeds, audio and fallbacks |
+| `coding-web-pages` | Write a custom web layer for a scene |
 
-**For an assistant acting for someone with a Streamloop account**, through the MCP:
+## Preview a scene
 
-| Skill | For |
-|---|---|
-| `streamloop` | the base: the two kinds of stream and which to choose, the way to live, quality, credits, the workspace |
-| `running-24-7-loops` | video streams: imports and uploads, playlists, play orders, schedules, live playlist changes, why a stream won't start |
-| `streaming-to-destinations` | YouTube (signed in or by key), Twitch and any RTMP platform, multistream, YouTube broadcast settings |
+Read `stream_get` to find the scene ID. Use `scene_get` with `path: "types"` for the available bindings. To inspect a draft frame named `board`, request `paths: ["frame/board", "types/frame"]` and read `values["types/frame"].declarations`. For a published revision or an image, request one `path` at a time.
 
-Scenes, the same way (a live show instead of a video loop):
-
-| Skill | For |
-|---|---|
-| `building-scenes` | a scene from nothing to on air: the scene tools, the way through, publishing, rolling back, what only the studio does |
-| `composing-frames`, `animating-frames` | layout, type, colour and motion of each frame (`frame/<id>`) |
-| `shaping-data`, `binding-live-data` | tables from URLs, sheets and formulas, and binding them in layers |
-| `writing-components` | reusable lower thirds, score bugs, cards |
-| `scripting-the-show` | timers, reactions to data and feeds, controls, state |
-| `handling-media` | cameras, encoders, files, web pages, fallbacks, sound |
-| `coding-web-pages` | a web page written as a layer |
-
-Each skill is in `plugin/skills/<name>/SKILL.md`.
-
-## Editing a live scene
-
-Read `scene_get { sceneId, path: "types" }` to discover the scene’s inputs, frames and components. To edit a frame named `board`, fetch its code and TypeScript declarations together with `scene_get { sceneId, paths: ["frame/board", "types/frame"] }`. Use `values["types/frame"].declarations` for the JSX props, bindings and available helpers. The response includes compiler settings and examples.
-
-For an RTMP input named `studioFeed`, the frame can show a message until the first picture is ready.
+This frame displays a feed named `studioFeed` once it has a picture. The operator sets up the feed privately in Studio.
 
 ```jsx
 <Frame>
@@ -61,10 +79,15 @@ For an RTMP input named `studioFeed`, the frame can show a message until the fir
 </Frame>
 ```
 
-Use the `links.studio` URL returned with an edit to open the result in Studio. Keep the fragment so the editor selects the resource. If the scene belongs to multiple streams, use the matching entry in `links.studios`.
+Use `scene_get` with `as: "image"` to preview the frame. For motion, follow `links.studio` and choose **Present** in Studio. Keep the link fragment to select the resource. If several streams share a scene, choose the matching entry in `links.studios`. Review all affected streams before publishing.
 
-## Where the skills come from
+## Source and support
 
-Eight of the twelve skills come from the same source as Streamloop’s Studio assistant. Four are written for external agents. The release copies `plugin/streamloop` from `streamloop/live-scene` into `plugin/` here. Issues and suggestions are welcome in this repository. We maintain the text in the source repository.
+The release copies `plugin/streamloop/` from the Streamloop Live Scene repository into `plugin/` here. Eight skills come from the Studio assistant and four cover external clients. The [OpenAI packaging script](tools/package_openai.py) builds the compatibility ZIP with explicit OAuth settings. From the repository root, use Python 3.9 or later.
 
-Docs: https://streamloop.app/docs · MCP reference: https://streamloop.app/docs/api-reference/mcp/overview
+```sh
+python3 -B -m unittest discover -s tools
+python3 tools/package_openai.py plugin /tmp/streamloop.zip
+```
+
+[Setup guide](https://streamloop.app/docs/use-with-ai) · [MCP tools](https://streamloop.app/docs/api-reference/mcp/tools) · [Privacy](https://streamloop.app/privacy) · [Terms](https://streamloop.app/terms) · [Support](https://streamloop.app/contact)

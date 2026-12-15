@@ -1,30 +1,25 @@
 # Streamloop
 
-Run 24/7 live streams on [Streamloop](https://streamloop.app) from a conversation: loop videos to YouTube, Twitch, Facebook or any RTMP destination, and build live scenes with overlays, live inputs and live data.
+Create a live scene, turn your videos into a 24/7 playlist or check a broadcast in your [Streamloop](https://streamloop.app) workspace. A stream can use up to five saved destinations.
 
-## What it contains
+## Connect
 
-- The Streamloop MCP server, `https://mcp.streamloop.app/mcp`. You sign in to your own Streamloop account with OAuth; the plugin holds no keys.
-- Skills that teach the assistant how Streamloop works. `streamloop` is the base: which kind of stream fits, the order of setup, and which skill comes next. The others cover video loops and playlists, destinations and multistream, and building live scenes and changing them on air.
+Sign in to Streamloop through the OAuth window and select the workspaces you want to share. Review the permissions before choosing **Allow**. Keep passwords, camera credentials and stream keys out of chat. Add RTMP destinations privately in the dashboard.
 
-## Install
+In Claude Code, run `/plugin marketplace add streamloop/plugin` followed by `/plugin install streamloop@streamloop`. In a client with the plugin installed, open its connection settings to authorize Streamloop.
 
-In Claude Code: `/plugin marketplace add streamloop/plugin`, then `/plugin install streamloop@streamloop`. In Claude and ChatGPT, add it from the directory.
+## Try it
 
-## Use it
+- “List my Streamloop streams and tell me which ones are live.”
+- “Check whether my Streamloop stream is ready to go live. Ask me which one if needed.”
+- “Help me design a Streamloop scene with a lower third. Show a preview and keep it in draft.”
 
-Connect the Streamloop connector, then ask in plain words:
+Publishing a scene updates every running stream that uses it. Starting a broadcast is a separate action. Streaming and media preparation can use existing credits. The plugin can report usage and cannot purchase credits or change a subscription.
 
-- "Which of my streams are live right now?"
-- "Create a 24/7 stream from this video URL and send it to my YouTube channel."
-- "Add a lower third with today's headline to my scene, show me a picture, then publish it."
+## Data and access
 
-Starting a stream uses credits from your Streamloop workspace. The assistant cannot buy credits or change your plan.
+The plugin connects to `https://mcp.streamloop.app/mcp`. The client sends the tool arguments needed for the action you request. Depending on the task, results can include workspace and stream names, playlists, destinations, usage, scene code, data rows and rendered previews. People with access to the workspace can see saved edits.
 
-## Data
+Use media and data you have permission to use. Streamloop contacts the sources you choose for imports, scene previews and live updates. Live streams send content to the destinations you enable. You can revoke the client’s access in Streamloop’s connected apps settings. Disconnecting a client leaves saved content and scheduled or running streams in the workspace.
 
-Requests go to your Streamloop account through `mcp.streamloop.app`, with the access you grant at sign-in. Media you ask it to import is fetched by Streamloop from the URL you give. The plugin runs no code on your machine and sends nothing anywhere else. Privacy policy: https://streamloop.app/privacy
-
-## Support
-
-https://streamloop.app/contact
+[Privacy policy](https://streamloop.app/privacy) · [Terms](https://streamloop.app/terms) · [Support](https://streamloop.app/contact)
