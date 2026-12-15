@@ -14,6 +14,8 @@ In Claude Code, run `/plugin marketplace add streamloop/plugin` followed by `/pl
 - “Check whether my Streamloop stream is ready to go live. Ask me which one if needed.”
 - “Help me design a Streamloop scene with a lower third. Show a preview and keep it in draft.”
 
+Ask to see a frame from the draft, the latest publication or an earlier revision. Compatible clients display the original PNG inline. If your client cannot display it, follow the Studio link. In Studio, use **Present** to check motion and timing in the local simulation while your stream stays off air.
+
 Publishing a scene updates every running stream that uses it. Starting a broadcast is a separate action. Streaming and media preparation can use existing credits. The plugin can report usage and cannot purchase credits or change a subscription.
 
 ## Data and access
