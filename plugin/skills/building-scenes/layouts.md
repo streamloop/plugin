@@ -1,4 +1,4 @@
-# Common layouts (1920×1080)
+# Common layouts (1920×1080). Each block is a frame's layers; check props with `scene_get element/<Type>`.
 
 ## Split screen: two feeds with name bars
 ```jsx
@@ -38,7 +38,7 @@ Column width = (1728 − 2 × 24) / 3 = 560; text width = 560 − 2 × 32 paddin
   <Ticker id="crawl" w="fill" h={76} items={data.stories.rows} field="title" speed={120} separatorColor="#E63946" style={{ fontSize: 32, fontWeight: 600, color: "#FFFFFF" }} />
 </Stack>
 ```
-The bar ends at 950 + 76 = 1026 (title-safe); the crawl fills the row after the label and scrolls under its edge. `items` takes a table's rows (each shows `field`), a list (`items={["Doors open 7pm", "Free parking"]}`) or one text (`items={controls.breakingNews}`). Rows that change join at the end of the loop. `direction="right"` for right-to-left languages; `separator`, `separatorColor`, `gap` set what sits between items.
+The bar ends at 950 + 76 = 1026 (title-safe); the crawl fills the row after the label and scrolls under its edge.
 
 ## Corner bug: logo and clock, top right
 ```jsx
