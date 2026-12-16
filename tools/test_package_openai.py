@@ -58,6 +58,20 @@ class OpenAIPackageTest(unittest.TestCase):
             self.assertEqual([len(cases[k]) for k in ("positive", "negative")], [5, 3])
             self.assertFalse(ext["review"]["commerce"])
 
+    def test_smart_order_charges_and_sharing_are_visible_before_approval(self):
+        package(self.source, self.target)
+        with ZipFile(self.target) as archive:
+            manifest = json.loads(archive.read(".codex-plugin/plugin.json"))
+            self.assertIn("Smart order", manifest["interface"]["longDescription"])
+            self.assertIn("Smart order", manifest["extensions"]["com.openai"]["review"]["commerce_description"])
+            for name in ("streamloop", "running-24-7-loops"):
+                skill = archive.read(f"skills/{name}/SKILL.md").decode()
+                self.assertIn("customOrderCreditsPerTurn", skill)
+                self.assertIn("OpenRouter", skill)
+                self.assertIn("live playback", skill)
+            self.assertIn("playlistsCount", skill)
+            self.assertIn("OpenRouter", archive.read("README.md").decode())
+
     def test_refuses_unexpected_server(self):
         self.edit("mcp.json", lambda data: data["mcpServers"].update(extra={}))
 

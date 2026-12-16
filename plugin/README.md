@@ -18,6 +18,8 @@ Ask to see a frame from the draft, the latest publication or an earlier revision
 
 Publishing a scene updates every running stream that uses it. Starting a broadcast is a separate action. Streaming and media preparation can use existing credits. The plugin can report usage and cannot purchase credits or change a subscription.
 
+Creating or revising a **Smart order** uses existing credits for each request, including clarifications. Review the current charge and affected playlists before approving. An AI provider through OpenRouter processes the instructions, time zone and any relevant playlist item IDs, names, types and durations. Revisions can include earlier messages about that order and item details from an assigned playlist. Applying, removing or revising a shared order can change live playback.
+
 ## Data and access
 
 The plugin connects to `https://mcp.streamloop.app/mcp`. The client sends the tool arguments needed for the action you request. Depending on the task, results can include workspace and stream names, playlists, destinations, usage, scene code, data rows and rendered previews. People with access to the workspace can see saved edits.
