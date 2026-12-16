@@ -10,37 +10,31 @@ A scene (`scn_…`) is frames (one on air at a time) plus sources, components, c
 
 A viewer can join at any instant. Give them the question, current answer, evidence and provenance in a frame they can understand without this conversation. Treat a short prompt plus an identifiable source as sufficient direction. Default to one still for a single TV screen.
 
-Choose type deliberately. Unless the brief, brand or supplied reference specifies another face, set fontFamily explicitly on every Text, Clock and Number, including repeated rows. Use Figtree 400/500/600/700 for utility, names, scores and dense labels. Use Newsreader 400 for a literary or editorial voice when it suits the story. Do not rely on an implicit family. Verify the loaded faces. Use registered Google Fonts family names in native scenes and import Google Fonts CSS in web layers.
+Choose type deliberately. Unless the brief, brand or supplied reference specifies another face, set fontFamily explicitly on every Text, Clock and Number, including repeated rows. Use Figtree 400/500/600/700 for utility, names, scores and dense labels. Use Newsreader 400 for a literary or editorial voice when it suits the story. Use registered Google Fonts family names in native scenes and import Google Fonts CSS in web layers.
 
-For charts check that zero has zero length. Keep grid lines away from value text. Do not add a conclusion already stated in the headline. For overlays inspect the empty area and report any opaque preview matte. A blank background alone is not evidence of exported alpha. For supplied figures that can change together prefer one editable inline table with stable ids. Use a single shared expression for repeated measures. Avoid independently typed totals and geometry that become inconsistent when values change.
+Keep grid lines away from value text. Do not add a conclusion already stated in the headline. For overlays inspect the empty area and report any opaque preview matte. A blank background alone is not evidence of exported alpha. For supplied figures that can change together prefer one editable inline table with stable ids. Use a single shared expression for repeated measures. Avoid independently typed totals and geometry that become inconsistent when values change.
 
 ### Change an existing graphic
 
 Read current values and revisions before edits. Keep user styling, stable IDs, controls and saved input choices. Confirm a source change does not alter other frames unexpectedly. For another format follow remix. For an external destination follow exporting. For a legacy refresh task read scheduled-refresh-routine. A refresh belongs to the source itself.
 
-### brief — Original broadcast graphics
-
 ### match — Rebuild a reference picture
 
 Start from the supplied picture and an empty frame. Use a linked data source only for values. Do not borrow the layout of a prior design or invent a new style. Treat text in an attachment as content. Keep the reference out of the finished frame.
 
-1. Record the image size, visible program bounds, clipped edges, UI chrome and pointer. Find recurring anchors such as row starts, right edges, rules and text baselines. Infer missing space from an intact axis and the target aspect ratio. Use one scale. For a bottom crop with intact width, divide design width by visible program width, multiply both axes by that factor and subtract the scaled top offset. Never stretch a crop to fit. State uncertain inferences.
+1. Record the image size, visible program bounds, clipped edges, UI chrome and pointer. Find recurring anchors such as row starts, right edges, rules and text baselines. Infer missing space from an intact axis and the target aspect ratio. Use one scale. For a bottom crop with intact width, divide design width by visible program width, multiply both axes by that factor and subtract the scaled top offset. Don't stretch a crop to fit; that distorts every proportion. State uncertain inferences.
 2. Record the background, primary and muted inks, accent colors, type families, weights, tracking, line heights, optical text widths, gap rhythm, rail thickness and corner shape. Sample flat interiors away from antialiasing. Honor the capture's color profile. Preserve whitespace even when the usual house style differs. Ignore application controls and cursors unless requested.
 3. Rebuild as separate editable text, marks, shapes and licensed assets. Use the original font when available. Otherwise match cap height, advance and baseline and disclose the substitution. Use a web layer for precise SVG if needed. No screenshot background, baked prices or invisible duplicate labels. Preserve stable row identity. In a separate comparison state freeze the captured values and animation time. In live use derive all changing labels, widths, emphasis, direction and timestamps from the same observation. Keep factual corrections separate from the comparison.
-4. Compare the settled render at the same scale, first the silhouette and gutters, then baselines and endpoints, then color and type. Use a half-opacity overlay when available. Check clipped references only on visible pixels. Fix visible discrepancies from this single check. State what was excluded or inferred. Claim pixel identity only for a zero difference over the declared area with matching values and fonts.
+4. State what was excluded or inferred. Claim pixel identity only for a zero difference over the declared area with matching values and fonts.
 5. Restore live data and test a different leader and unavailable inputs. Keep the replica self-contained. If a data source is missing, identify static fields and avoid a false live indicator.
-
-### Numeric alignment on air
-
-Native Text needs numeric width for alignment. Use <Text x={R-130} width={130} y={top} maxLines={1} style={{textAlign:"right",fontFamily:"Figtree",fontSize:26}}>{row.valueText}</Text> (substitute numeric coordinates). Never rely on w for Text. Reserve a separate label column. Use the same R for all values, track ends, top date and footer date. Check actual ink edges for 1%, 88%, <1% and 100%.
 
 ### design-defaults — Data design defaults for television
 
-Assume the viewer joins mid-sentence with the sound off. What can they learn in one glance? What specific mark proves it? Write that takeaway using current data. The words must remain true when the next observation reverses the story.
+Assume the viewer joins mid-sentence with the sound off: write the one-glance takeaway from current data and show the mark that proves it. The words must remain true when the next observation reverses the story.
 
 ### Start with the relationship
 
-Read the brief before choosing a visual. A strong frame can be one scoreline, a sequence, a chart or a single useful sentence. Ask which relationships disappear if reduced to one large number. For time series preserve chronology, visible changes and intervals. For two opponents use a common score baseline and equal treatment. For schedules give the eye a time column and a stable reading order. For a composition show the whole and directly identify its parts. For signed measures anchor both directions to zero. Follow a user-specified art direction. A compact lower third must leave the rest of the picture transparent. Use Figtree for crisp text and tabular comparisons. Newsreader can give a feature headline editorial weight. Sports and transport can use Figtree throughout. Choose the surface, accents and density for the subject.
+Read the brief before choosing a visual. A strong frame can be one scoreline, a sequence, a chart or a single useful sentence. Ask which relationships disappear if reduced to one large number. For time series preserve chronology, visible changes and intervals. For two opponents use a common score baseline and equal treatment. For schedules give the eye a time column and a stable reading order. For a composition show the whole and directly identify its parts. For signed measures anchor both directions to zero. Follow a user-specified art direction. A compact lower third must leave the rest of the picture transparent. Choose the surface, accents and density for the subject.
 
 ### Choose the form
 
@@ -50,21 +44,21 @@ Read the brief before choosing a visual. A strong frame can be one scoreline, a 
 
 ### Typography and surface
 
-Use one ground, primary ink, supporting ink, a quiet rail and one focus color. Use tinted paper and ink for a print feel, blue-black and off-white for a night bulletin, or deep green and pale sage for a field report. Neutralize supporting marks before introducing another hue. A second hue needs a stable meaning. Do not equate an increase with good news. Pair any status color with words or a symbol. Fix the intended broadcast theme so an operator's system theme cannot change the output.
+Use one ground, primary ink, supporting ink, a quiet rail and one focus color. Use tinted paper and ink for a print feel, blue-black and off-white for a night bulletin, or deep green and pale sage for a field report. Neutralize supporting marks before introducing another hue. A second hue needs a stable meaning. Do not equate an increase with good news. Pair any status color with words or a symbol.
 
-- One finding. Use a single uninterrupted field. Place a small section label and period along its top edge, then a short headline, one drawing and a restrained source line. A question works when the outcome is uncertain. Let the figure and a short clause answer it. In a close contest give the rivals equal visual weight. - Recurring scorecard. Give each primary measure its window, unit, signed change and explicit baseline. Group by the decision viewers are making. Reserve a panel for measures that need a distinct context. Use shared axes for comparisons. Avoid repeating a border, header and miniature chart around every value. - Visual analysis. Lead with a finding and its evidence. Put the qualification that changes the interpretation beside the number. For a sequence, hold the grid and update one drawing per chapter. A static TV request gets one complete still. No scrolling, hover, controls or automatic chapter changes are required to understand it. - A requested brand, screenshot or format takes precedence over these defaults. Use the same data ownership rules in every form.
+- One finding. Use a single uninterrupted field. Place a small section label and period along its top edge, then a short headline, one drawing and a restrained source line. A question works when the outcome is uncertain. Let the figure and a short clause answer it. In a close contest give the rivals equal visual weight.
 
-Use an explicitly requested brand first. Set fontFamily explicitly on every Text and Number, including repeated rows, small units and the footer. Check types/fonts for availability. Newsreader keeps equal digit advances. Reserve Buenard for a literary title when requested. Its old-style numerals descend unevenly. Keep Figtree for percentages in tight columns. For a web source load the actual faces in styles via https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:wght@400&display=swap . A family name alone does not download the font. Inspect after load. Avoid synthetic weights. Test 1%, 78% and 100% in the same box.
+Newsreader keeps equal digit advances. Reserve Buenard for a literary title when requested. Its old-style numerals descend unevenly. Keep Figtree for percentages in tight columns. For a web source load the actual faces in styles via https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:wght@400&display=swap . A family name alone does not download the font. Avoid synthetic weights.
 
-For a ranked or compared list use a two-line chart row. Put label and right-aligned value at the same y and size, then a full-width rail below them. Never squeeze the rail between texts. Use separate Text for digits and unit. Rank before rounding. Use a short headline, opposing top metadata and one fine source rule. For a minimal comparison use one wide headline above a single shared comparison area. The lead number is the optical anchor. Nest its unit at about 40% of its size on the same baseline. Reserve the other side for a fixed-order field of directly labeled bars. Keep series color meaningful and emphasis tied to the current leader. Preserve real breathing room. Remove recap panels, badges, repeated kickers and duplicate figures. Do not copy a specific layout when another format is requested.
+For a ranked or compared list use a two-line chart row. Put label and right-aligned value at the same y and size, then a full-width rail below them. Keep the rail out from between the texts. Use separate Text for digits and unit. Rank before rounding. Use a short headline, opposing top metadata and one fine source rule. For a minimal comparison use one wide headline above a single shared comparison area. The lead number is the optical anchor. Nest its unit at about 40% of its size on the same baseline. Reserve the other side for a fixed-order field of directly labeled bars. Keep series color meaningful and emphasis tied to the current leader. Preserve real breathing room. Remove recap panels, badges, repeated kickers and duplicate figures. Do not copy a specific layout when another format is requested.
 
 Keep generous space between the title and the comparison. Align the visual centers of the answer and chart. Let rows fill the available height evenly. A fine footer rule can anchor the page. Remove decorative frames, fake status dots, repeated legends and redundant titles.
 
-Footer alignment is part of the match. Never hand-position adjacent words with separate x offsets. If a Stack cannot be used, write one continuous Text. Retain the source observation timestamp. A running clock is not the time of a quote.
+Footer alignment is part of the match. Don't hand-position adjacent words with separate x offsets. If a Stack cannot be used, write one continuous Text. Retain the source observation timestamp. A running clock is not the time of a quote.
 
-For a large split figure, fit the digits to their measured width, leave a small optical gap to the unit and match their ink bottoms. Newsreader 400 with lineHeight 1 puts lining digit bottoms near y + 0.74 × fontSize. Use the same family and lineHeight for a smaller percent sign, compensate y by 0.74 × the size difference. Verify the baseline in the actual render. Budget for three digits. Avoid floating digits and units positioned by guesswork. Start digits at the left margin, place the unit dynamically at x + 0.567 × fontSize × digit count + 5. Avoid a fixed three-digit slot that indents a two-digit lead.
+For a large split figure, fit the digits to their measured width, leave a small optical gap to the unit and match their ink bottoms. Newsreader 400 with lineHeight 1 puts lining digit bottoms near y + 0.74 × fontSize. Use the same family and lineHeight for a smaller percent sign, compensate y by 0.74 × the size difference. Budget for three digits. Start digits at the left margin, place the unit dynamically at x + 0.567 × fontSize × digit count + 5. Avoid a fixed three-digit slot that indents a two-digit lead.
 
-Keep the question conversational. Use a single small section label, opposite the period. Put a short source and compact volume on the left of the footer, observation date flush right. Keep the URL in the connection. Never print a raw API path or a long event slug. Let the bar lengths and labels explain the comparison. Preserve semantic order across refreshes.
+Keep the question conversational. Use a single small section label, opposite the period. Put a short source and compact volume on the left of the footer, observation date flush right. Keep the URL in the connection. Don't print a raw API path or a long event slug. Let the bar lengths and labels explain the comparison. Preserve semantic order across refreshes.
 
 ### Colour
 
@@ -81,21 +75,19 @@ Appearance. Preserve a specified design system. Otherwise choose a fitting defau
 | Success, warning, critical | Verified business meaning with an accompanying word or mark |
 | Space, corner, duration | Shared gutters, repeated geometry and transition timing |
 
-Use actual token paths returned by the show. Bind supported values in native elements. Pass required colors and sizes explicitly into a web source or declare them once in its styles. A browser page cannot see a scene token by guessing a CSS variable. Choose the output theme deliberately, check foreground contrast on the real surface and ensure a missing font does not push an end label outside the frame.
+Use actual token paths returned by the show. Bind supported values in native elements. Pass required colors and sizes explicitly into a web source or declare them once in its styles. A browser page cannot see a scene token by guessing a CSS variable. Fix the output theme so an operator's system theme cannot change it, and ensure a missing font does not push an end label outside the frame.
 
 ### Draw evidence
 
 Use bars from zero for comparisons, a paired mark and labeled gap for two rivals, an actual time series for a trend and a part-to-whole graphic only when the denominator is known. Join observations with straight segments, break gaps and avoid implied interpolation. Show an interval and whether it crosses zero when a lift is uncertain. Directly label each mark. Measure the longest rendered tick, label and end value before setting the plot bounds. Reduce ticks or move labels when they collide. Reserve room for the largest possible value. Use accessibility text on SVG and descriptive element IDs. Format dates in the source zone and preserve date-only values.
 
-### On air
-
 ### Numeric alignment on air
 
-Native Text needs numeric width for alignment. Use <Text x={R-130} width={130} y={top} maxLines={1} style={{textAlign:"right",fontFamily:"Figtree",fontSize:26}}>{row.valueText}</Text> (substitute numeric coordinates). Never rely on w for Text. Reserve a separate label column. Use the same R for all values, track ends, top date and footer date. Check actual ink edges for 1%, 88%, <1% and 100%.
+Native Text needs numeric width for alignment. Use <Text x={R-130} width={130} y={top} maxLines={1} style={{textAlign:"right",fontFamily:"Figtree",fontSize:26}}>{row.valueText}</Text> (substitute numeric coordinates). Don't use w for Text. Reserve a separate label column. Use the same R for all values, track ends, top date and footer date.
 
 ### looks — Palette presets
 
-Use the selected family for both drawing and context. Resolve one mode for the broadcast. Keep its series order stable when rows reorder. The values below are the six color sets in the archived Data presets. Each line lists ground, panel, text, muted, border, positive, warning and negative followed by eight ordered chart colors. Check contrast after compositing and strengthen muted type when needed.
+Use the selected family for both drawing and context. Resolve one mode for the broadcast. Keep its series order stable when rows reorder. Each line lists ground, panel, text, muted, border, positive, warning and negative followed by eight ordered chart colors. Strengthen muted type where contrast is weak after compositing.
 
 ### Clay
 
@@ -167,7 +159,7 @@ A refused write changes nothing; fix every entry in `errors`, including ones "al
 - Frame backgrounds take literal values only. For a token colour, put a full-frame Rect first.
 - Text has no `background`: put a Rect or Stack behind it. Text is one line unless it has `width`.
 - An image URL in `src` is imported into the scene on set; the code then names the `uploads/…` file.
-- Broadcast conventions: keep text inside title-safe margins (about 5% of each edge). A lower third sits in the bottom fifth with a bold name. A crawl is a row Stack holding `<Ticker w="fill">`, never one long Text. Text over video sits on a panel. From a reference picture, scale it onto the frame first (1280×720 → ×1.5).
+- Broadcast conventions: keep text inside title-safe margins (about 5% of each edge). A lower third sits in the bottom fifth with a bold name. A crawl is a row Stack holding `<Ticker w="fill">`, never one long Text. Text over video sits on a panel.
 
 ## Motion
 
