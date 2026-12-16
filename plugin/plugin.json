@@ -102,7 +102,7 @@
         "commerce_description": "The plugin operates an existing Streamloop account. Streaming, media preparation and Smart order requests can use existing workspace credits. The plugin reports balance and usage and offers no purchases, top-ups, subscription changes or checkout links."
       },
       "publication": {
-        "release_notes": "Streamloop 1.5.2 drops the fixed odds-board measurements from the design guide in the building-scenes skill and keeps the general broadcast design rules."
+        "release_notes": "Streamloop 1.5.2 drops the fixed odds-board measurements from the design guide in the building-scenes skill and keeps the general broadcast design rules and the Clay, Ocean and Meadow looks."
       }
     }
   }
