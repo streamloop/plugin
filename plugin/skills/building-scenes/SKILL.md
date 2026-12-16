@@ -14,8 +14,8 @@ For a new graphic, redesign or screenshot match, read [designing-data.md](design
 2. Read before writing: `scene_get { paths: ["types/frame", "frame/<id>"] }`. `types/*` and `element/<Type>` describe every prop, binding, helper and example for this scene; trust them over memory.
 3. Write with `scene_set`. Guard edits with `basedOnVersionId` set to the path's `revision` from your last read or write. The integer publication `revision` can't guard an edit.
 4. Check each frame once with `scene_get { path: "frame/<id>", as: "image" }`; fix the reported `issues` (cut-off text, title-safe, overlaps) and stop. Report only what the picture and its `drawn`/`notDrawn` lists show: a branch that isn't on screen in the preview (a fallback card while the feed is live) is unverified, so say so. Use `at` (ms) to see a moment of motion.
-5. Publish only when asked. There is no dry run: compare the draft with `state: "published"` and say what will change.
-6. Show the result with `scene_preview` and the Studio link, keeping its `#frame/…` fragment.
+5. Publish only when asked. Check `scene_list_revisions` first. With no revisions, verify the draft and its streams before the first `scene_publish`. Otherwise compare with `state: "published"` and confirm the changes, including any concurrent edits.
+6. Show the result with `scene_preview` and the Studio link, keeping its `#frame/…` fragment. After publishing, request `state: "published"` and verify the stream status with `stream_get`.
 
 ## After publishing
 

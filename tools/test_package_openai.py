@@ -60,6 +60,30 @@ class OpenAIPackageTest(unittest.TestCase):
             self.assertEqual([len(cases[k]) for k in ("positive", "negative")], [5, 3])
             self.assertFalse(ext["review"]["commerce"])
 
+    def test_smart_order_charges_and_sharing_are_visible_before_approval(self):
+        package(self.source, self.target)
+        with ZipFile(self.target) as archive:
+            manifest = json.loads(archive.read(".codex-plugin/plugin.json"))
+            self.assertIn("Smart order", manifest["interface"]["longDescription"])
+            self.assertIn("Smart order", manifest["extensions"]["com.openai"]["review"]["commerce_description"])
+            for name in ("streamloop", "running-loops"):
+                skill = archive.read(f"skills/{name}/SKILL.md").decode()
+                self.assertIn("customOrderCreditsPerTurn", skill)
+                self.assertIn("OpenRouter", skill)
+                self.assertIn("live playback", skill)
+            self.assertIn("playlistsCount", skill)
+            self.assertIn("Never retry a paid request automatically", skill)
+            self.assertIn("OpenRouter", archive.read("README.md").decode())
+
+    def test_first_publication_checks_for_a_revision_before_comparing(self):
+        package(self.source, self.target)
+        with ZipFile(self.target) as archive:
+            scene = archive.read("skills/building-scenes/SKILL.md").decode()
+            self.assertLess(scene.index("scene_list_revisions"), scene.index('state: "published"'))
+            onboarding = archive.read("skills/streamloop/SKILL.md").decode()
+            self.assertIn("offline and unscheduled", onboarding)
+            self.assertIn("Publishing never authorizes a broadcast", onboarding)
+
     def test_refuses_unexpected_server(self):
         self.edit("mcp.json", lambda data: data["mcpServers"].update(extra={}))
 

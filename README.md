@@ -38,6 +38,8 @@ Sign in through the Streamloop window. Review the application, permissions and w
 
 Keep passwords, stream keys and camera credentials out of chat. Add RTMP destinations privately in the dashboard with **Add destination**. A stream can have up to five saved destinations, including one managed YouTube channel. Review the destination and visibility before broadcasting. Streaming and media preparation can use existing credits. The plugin can report usage and cannot buy credits or change a subscription.
 
+Creating or revising a **Smart order** uses existing credits for each request, including clarifications. Review the current charge and affected playlists before approving. An AI provider through OpenRouter processes the instructions, time zone and any relevant playlist item IDs, names, types and durations. Revisions can include earlier messages about that order and item details from an assigned playlist. Applying, removing or revising a shared order can change live playback.
+
 ## Try it
 
 - “List my Streamloop streams and tell me which ones are live.”
