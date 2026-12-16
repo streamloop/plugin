@@ -163,6 +163,8 @@ Assign each piece of the picture an owner before writing code. Name the editable
 
 ## Workflow
 
+Figures from a link, feed or market in the brief come from a table that Streamloop's servers fetch and refresh (scene-data-and-script), bound into the frame. Never type numbers you could fetch.
+
 1. `stream_get` gives a scene stream's `sceneId`; null means a video loop, which can't become a scene.
 2. `types/*` and `element/<Type>` describe every prop, binding, helper and example for this scene; trust them over memory. Guard each `scene_set` with `basedOnVersionId`.
 3. Check each frame once with `scene_get { as: "image" }`; fix the reported `issues` (cut-off text, title-safe, overlaps) and stop. Report only what the picture and its `drawn`/`notDrawn` lists show: a branch that isn't on screen in the preview (a fallback card while the feed is live) is unverified, so say so.
