@@ -1,5 +1,0 @@
-# Typography and layout
-
-Choose type deliberately. Unless the brief, brand or supplied reference specifies another face, set fontFamily explicitly on every Text, Clock and Number, including repeated rows. Use Figtree 400/500/600/700 for utility, names, scores and dense labels. Use Newsreader 400 for a literary or editorial voice when it suits the story. Do not rely on an implicit family. Verify the loaded faces. Packaged font files in assets/fonts are for local rendering. Scene playback resolves registered family names. Never assume a local file path works on air.
-
-For charts check that zero has zero length. Keep grid lines away from value text. Do not add a conclusion already stated in the headline. For overlays inspect the empty area and report any opaque preview matte. A blank background alone is not evidence of exported alpha. For supplied figures that can change together prefer one editable inline table with stable ids. Use a single shared expression for repeated measures. Avoid independently typed totals and geometry that become inconsistent when values change.

@@ -37,10 +37,9 @@ class OpenAIPackageTest(unittest.TestCase):
             contents = archive.namelist()
             self.assertEqual(contents, sorted(set(contents)))
             self.assertEqual(sum(name.endswith("/SKILL.md") for name in contents), 4)
+            self.assertEqual(archive.read("skills/building-scenes/designing-data.md"),
+                             (self.source / "skills/building-scenes/designing-data.md").read_bytes())
             self.assertIn("skills/building-scenes/layouts.md", contents)
-            for filename in ("Figtree400.ttf", "Figtree500.ttf", "Figtree600.ttf", "Figtree700.ttf", "Newsreader400.ttf", "figtree-OFL.txt", "newsreader-OFL.txt"):
-                key = "assets/fonts/" + filename
-                self.assertEqual(archive.read(key), (self.source / key).read_bytes())
             self.assertNotIn("plugin.json", contents)
             self.assertNotIn(".env", contents)
             self.assertNotIn("skills/streamloop/debug.log", contents)
@@ -111,15 +110,6 @@ class OpenAIPackageTest(unittest.TestCase):
         (self.source / "skills" / "streamloop" / "private-notes.md").write_text("excluded")
         with self.assertRaises(ValueError):
             package(self.source, self.target)
-
-    def test_all_visual_guides_are_required(self):
-        for name in ("typography", "designing-data", "design-defaults", "one-writer", "brief", "match"):
-            path = self.source / "skills" / "building-scenes" / (name + ".md")
-            value = path.read_bytes()
-            path.unlink()
-            with self.assertRaises(ValueError):
-                package(self.source, self.target)
-            path.write_bytes(value)
 
     def test_refuses_missing_reference(self):
         (self.source / "skills" / "building-scenes" / "layouts.md").unlink()

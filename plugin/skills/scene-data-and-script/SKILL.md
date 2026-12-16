@@ -6,8 +6,6 @@ description: "Feeds a Streamloop scene: data tables from URLs, sheets, files or 
 
 Read the matching `types/*` and `source/<kind>` before writing. Layout and publishing: building-scenes. Confirmation rules: the streamloop skill.
 
-For a graphic driven by these rows, follow the visual workflow in building-scenes, including the shared data design guides. For a table-only edit, check the rows directly.
-
 ## Tables
 
 - Fetched JSON: set the table without `pick`, read the shape in the answer, then `merge` a `pick` until the rows are right. Fetches run from Streamloop's servers, so CORS doesn't matter.

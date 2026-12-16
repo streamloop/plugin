@@ -6,9 +6,7 @@ description: "Builds, lays out, animates, previews, publishes or rolls back a St
 
 A scene (`scn_…`) is frames (one on air at a time) plus sources, components, controls and a script. You edit a **draft** that Studio users may have open: each edit appears to them, and a publish includes their concurrent edits. Viewers see nothing until `scene_publish`. Confirmation rules: the streamloop skill.
 
-## Visual work
-
-For new graphics or a redesign, read [typography](typography.md) and [brief](brief.md). To reproduce a screenshot use [match](match.md) instead of the original brief. For a data graphic, even from a URL alone, read [designing data](designing-data.md), [design defaults](design-defaults.md) and [one writer](one-writer.md) together before composing. If asked for both workflows, keep their frames independent and finish the original before inspecting the reference. For a small edit preserve the surrounding design.
+For a new graphic, redesign or screenshot match, read [designing-data.md](designing-data.md) before composing. For small edits preserve the existing design.
 
 ## Workflow
 
