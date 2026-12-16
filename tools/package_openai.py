@@ -63,11 +63,37 @@ def package(source, target):
     }
     for name in ["README.md", "LICENSE", "assets/logo.svg"]:
         files[name] = read(name)
+    for filename in ("Figtree400.ttf", "Figtree500.ttf", "Figtree600.ttf", "Figtree700.ttf", "Newsreader400.ttf", "figtree-OFL.txt", "newsreader-OFL.txt"):
+        name = f"assets/fonts/{filename}"
+        files[name] = read(name)
     skills = source / "skills"
     entries = set(skills.glob("*/SKILL.md"))
     if len(entries) != 4:
         raise ValueError("Expected all 4 Streamloop skills")
-    entries.add(skills / "building-scenes" / "layouts.md")
+    references = (
+        "admin-setup",
+        "brief",
+        "dependent-calls",
+        "design-defaults",
+        "design-system",
+        "designing-data",
+        "exporting",
+        "features",
+        "layouts",
+        "looks",
+        "match",
+        "one-writer",
+        "questions",
+        "read-aloud",
+        "remix",
+        "scheduled-refresh-routine",
+        "sources",
+        "typography",
+        "visual-short",
+        "visual-short-script",
+        "visual-short-skeleton",
+    )
+    entries.update(skills / "building-scenes" / f"{name}.md" for name in references)
     if set(skills.rglob("*.md")) != entries:
         raise ValueError("Check for missing references or extra Markdown files in skills")
     for path in entries:

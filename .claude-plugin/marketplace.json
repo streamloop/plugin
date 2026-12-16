@@ -6,7 +6,7 @@
     {
       "name": "streamloop",
       "source": "./plugin",
-      "description": "Connect your workspace and use twelve skills to preview scenes, organize media and manage broadcasts."
+      "description": "Connect your workspace and use four skills to preview scenes, organize media and manage broadcasts."
     }
   ]
 }
