@@ -102,7 +102,7 @@
         "commerce_description": "The plugin operates an existing Streamloop account. Streaming, media preparation and Smart order requests can use existing workspace credits. The plugin reports balance and usage and offers no purchases, top-ups, subscription changes or checkout links."
       },
       "publication": {
-        "release_notes": "Streamloop 1.5.1 reads the design guide through scene_get instead of bundling a copy and trims the skills to what the tools don't already say; Smart order cost and sharing are stated by the tools themselves."
+        "release_notes": "Streamloop 1.5.1 carries a compact design guide in the building-scenes skill and trims the skills to what the tools do not already say."
       }
     }
   }
