@@ -1,6 +1,6 @@
 # Streamloop
 
-Use [Streamloop](https://streamloop.app) to turn a playlist into a 24/7 broadcast or design a scene with changing graphics and live data. The plugin connects your assistant to the hosted Streamloop MCP server and includes twelve skills. Start with a draft, check the preview and pick the saved destinations you want to use.
+Use [Streamloop](https://streamloop.app) to turn a playlist into a 24/7 broadcast or design a scene with changing graphics and live data. The plugin connects your assistant to the hosted Streamloop MCP server and includes four skills. Start with a draft, check the preview and pick the saved destinations you want to use.
 
 ## Install
 
@@ -52,18 +52,10 @@ A readiness check covers the Streamloop configuration. Confirm that your receivi
 
 | Skill | Use it to |
 | --- | --- |
-| `streamloop` | Check access, choose a workspace and read credit usage |
-| `running-24-7-loops` | Import a video, arrange a playlist or check a schedule |
-| `streaming-to-destinations` | Link saved destinations and manage YouTube settings |
-| `building-scenes` | Build and preview a draft, publish it or roll back a revision |
-| `composing-frames` | Position text, pictures and layers |
-| `animating-frames` | Animate changes and transitions |
-| `shaping-data` | Read authorized data and arrange rows with formulas |
-| `binding-live-data` | Show changing values, controls and time in a frame |
-| `writing-components` | Reuse a lower third, scoreboard or card |
-| `scripting-the-show` | Time frame changes and respond to events |
-| `handling-media` | Arrange feeds, audio and fallbacks |
-| `coding-web-pages` | Write a custom web layer for a scene |
+| `streamloop` | Check access, choose a workspace, read credit usage and follow the confirmation rules |
+| `running-loops` | Import media, arrange playlists, schedule a loop and link destinations or YouTube |
+| `building-scenes` | Build, lay out, animate, preview, publish or roll back a scene |
+| `scene-data-and-script` | Bring in data, add controls and a script, and set up feeds and fallbacks |
 
 ## Preview a scene
 
@@ -87,7 +79,7 @@ For motion, follow `links.studio` and choose **Present** in Studio. Keep the lin
 
 ## Source and support
 
-The release copies `plugin/streamloop/` from the Streamloop Live Scene repository into `plugin/` here. Eight skills come from the Studio assistant and four cover external clients. The [OpenAI packaging script](tools/package_openai.py) builds the compatibility ZIP with explicit OAuth settings. From the repository root, use Python 3.9 or later.
+The release copies `plugin/streamloop/` from the Streamloop Live Scene repository into `plugin/` here. The skills are written for external clients and rely on the hosted tools for reference detail. The [OpenAI packaging script](tools/package_openai.py) builds the compatibility ZIP with explicit OAuth settings. From the repository root, use Python 3.9 or later.
 
 ```sh
 python3 -B -m unittest discover -s tools
