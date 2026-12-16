@@ -36,8 +36,8 @@ class OpenAIPackageTest(unittest.TestCase):
             self.assertIsNone(archive.testzip())
             contents = archive.namelist()
             self.assertEqual(contents, sorted(set(contents)))
-            self.assertEqual(sum(name.endswith("/SKILL.md") for name in contents), 12)
-            self.assertIn("skills/composing-frames/examples.md", contents)
+            self.assertEqual(sum(name.endswith("/SKILL.md") for name in contents), 4)
+            self.assertIn("skills/building-scenes/layouts.md", contents)
             self.assertNotIn("plugin.json", contents)
             self.assertNotIn(".env", contents)
             self.assertNotIn("skills/streamloop/debug.log", contents)
@@ -71,7 +71,7 @@ class OpenAIPackageTest(unittest.TestCase):
         self.edit("plugin.json", lambda data: data["extensions"]["com.openai"]["review"].update(test_credentials={}))
 
     def test_refuses_missing_skill(self):
-        (self.source / "skills" / "shaping-data" / "SKILL.md").unlink()
+        (self.source / "skills" / "running-loops" / "SKILL.md").unlink()
         with self.assertRaises(ValueError):
             package(self.source, self.target)
 
@@ -86,7 +86,7 @@ class OpenAIPackageTest(unittest.TestCase):
             package(self.source, self.target)
 
     def test_refuses_missing_reference(self):
-        (self.source / "skills" / "composing-frames" / "examples.md").unlink()
+        (self.source / "skills" / "building-scenes" / "layouts.md").unlink()
         with self.assertRaises(ValueError):
             package(self.source, self.target)
 
