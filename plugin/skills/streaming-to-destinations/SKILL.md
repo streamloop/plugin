@@ -25,4 +25,4 @@ During a broadcast, `stream_toggle_output { streamId, destinationId, enabled: fa
 
 Use `stream_update_youtube_broadcast_settings` for an OAuth-linked channel. Confirm the title, privacy, audience and any public changes before writing. Ask the user for `madeForKids` when needed. For a thumbnail, use a ready image from the library with `thumbnailSource: "custom"` and `thumbnailObjectID`. See running-24-7-loops for private uploads. `scheduleOnYoutubeWhenScheduled` can make a scheduled broadcast visible as upcoming. After reconnection, `retryMirror: true` retries the mirrored schedule. During a stream, `stream_get` reports `youtubeLiveStats` when available.
 
-Additional outputs and a backup stream can increase credit usage. Use `account_get` for current usage and balance.
+Changing `runBackupStream` with `stream_update` can change delivery to YouTube’s backup server while live. Explain the effect and obtain confirmation before changing it. Extra destinations and backup can increase credit usage. Use `account_get` for current usage and balance.
