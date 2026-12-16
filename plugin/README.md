@@ -27,3 +27,7 @@ The plugin connects to `https://mcp.streamloop.app/mcp`. The client sends the to
 Use media and data you have permission to use. Streamloop contacts the sources you choose for imports, scene previews and live updates. Live streams send content to the destinations you enable. You can revoke the client’s access in Streamloop’s connected apps settings. Disconnecting a client leaves saved content and scheduled or running streams in the workspace.
 
 [Privacy policy](https://streamloop.app/privacy) · [Terms](https://streamloop.app/terms) · [Support](https://streamloop.app/contact)
+
+## Graphics
+
+The four skills load design references on demand through building-scenes. Studio and MCP share typography, original and screenshot workflows, and data design. Check each frame once, fix reported issues and stop. Local proof fonts in assets/fonts include Figtree 400–700 and Newsreader 400 with their OFL licenses. Hosted playback uses registered family names.

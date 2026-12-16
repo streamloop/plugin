@@ -1,0 +1,3 @@
+# Original broadcast graphics
+
+For metrics or market data use the Data and design defaults guides. For a non-data graphic start with the audience, duration and the one thing a viewer should remember. Respect the channel identity. Choose a composition for the content, such as a headline with a documentary image, a restrained name strap or a typographic interstitial. Keep the primary line legible at thumbnail size. Use contrast, alignment and space to show the reading order. Remove decoration that competes with the subject. Preserve title-safe margins and inspect a settled render before handover.
