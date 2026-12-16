@@ -37,6 +37,8 @@ class OpenAIPackageTest(unittest.TestCase):
             contents = archive.namelist()
             self.assertEqual(contents, sorted(set(contents)))
             self.assertEqual(sum(name.endswith("/SKILL.md") for name in contents), 4)
+            self.assertEqual(archive.read("skills/building-scenes/designing-data.md"),
+                             (self.source / "skills/building-scenes/designing-data.md").read_bytes())
             self.assertIn("skills/building-scenes/layouts.md", contents)
             self.assertNotIn("plugin.json", contents)
             self.assertNotIn(".env", contents)

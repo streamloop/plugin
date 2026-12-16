@@ -68,6 +68,7 @@ def package(source, target):
     if len(entries) != 4:
         raise ValueError("Expected all 4 Streamloop skills")
     entries.add(skills / "building-scenes" / "layouts.md")
+    entries.add(skills / "building-scenes" / "designing-data.md")
     if set(skills.rglob("*.md")) != entries:
         raise ValueError("Check for missing references or extra Markdown files in skills")
     for path in entries:

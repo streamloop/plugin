@@ -6,6 +6,8 @@ description: "Builds, lays out, animates, previews, publishes or rolls back a St
 
 A scene (`scn_…`) is frames (one on air at a time) plus sources, components, controls and a script. You edit a **draft** that Studio users may have open: each edit appears to them, and a publish includes their concurrent edits. Viewers see nothing until `scene_publish`. Confirmation rules: the streamloop skill.
 
+For a new graphic, redesign or screenshot match, read [designing-data.md](designing-data.md) before composing. For small edits preserve the existing design.
+
 ## Workflow
 
 1. `stream_get` gives a scene stream's `sceneId` (null means a video loop, which can't become a scene). New: `stream_create { kind: "scene" }`.
