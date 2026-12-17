@@ -56,6 +56,10 @@ For market odds inspect the returned sides and prices together. Decode JSON-enco
 
 Match the reference over house style. Map the intact dimension with one scale, infer the crop and ignore viewer controls. Preserve optical widths, baselines, whitespace, rules and colour. Rebuild editable text and marks, disclose font substitutions and keep changing values bound. Use the workflow's one preview for the comparison. Fix visible discrepancies and stop.
 
+### Attached artwork
+
+When the user wants the actual logo or background in the scene, follow the streamloop attachment steps. Use the ready image ID in `<Image src="obj_…" />` or the frame’s image background. Keep the aspect ratio and transparent areas. Check the image appears in the preview. WebP and GIF imports are stills. For a visual reference alone, follow Reference pictures and leave the library unchanged.
+
 ## Workflow
 
 1. `stream_get` gives a scene stream's `sceneId`; null means a video loop, which can't become a scene.

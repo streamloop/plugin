@@ -48,6 +48,14 @@ Creating or revising a **Smart order** uses existing credits for each request, i
 
 A readiness check covers the Streamloop configuration. Confirm that your receiving platform is set up separately. A published scene updates any running stream that uses it. Starting a broadcast requires a separate action. Revoking access leaves saved content and running or scheduled streams in place.
 
+## Use a chat attachment
+
+Attach a logo and ask “Add this logo to my Streamloop scene as a small corner image. Show a preview and keep it in draft.” To use a clip, ask “Save the attached video to Streamloop and add it once to the end of my video playlist.” Name the loop in your message.
+
+When you ask to use the file, Streamloop saves a copy in the selected workspace library. A draft can use the copy after the temporary chat link expires. Workspace members can see it. Remove the copy in the library when it is no longer in use. For design inspiration alone, specify that the picture is a reference.
+
+ChatGPT can pass PNG and JPEG images, compatible WebP and GIF stills, and supported audio and video files. Availability depends on your client and account. Images are limited to 16 megapixels and 32 MiB after conversion. The transfer limit is 128 MiB per file. You can also upload through the [Streamloop library](https://streamloop.app/library) and refer to the saved file by name.
+
 ## Skills
 
 | Skill | Use it to |
