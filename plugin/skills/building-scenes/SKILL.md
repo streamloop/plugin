@@ -8,77 +8,43 @@ A scene (`scn_…`) is frames (one on air at a time) plus sources, components, c
 
 ## Visual design
 
-For a small edit, preserve the existing design; the rest applies to a new graphic, a redesign or a screenshot match.
+Start with the relationship the viewer needs to see with the sound off. Use the brief's format, brand and language. Default to a single frame. Preserve the surrounding design on a small edit.
 
-A viewer joins mid-sentence with the sound off. Give them, in one glance, the question, the current answer, the evidence and where it came from. A short prompt is enough direction; default to one complete still for a 1920 × 1080 screen. A requested brand, format or reference picture overrides everything below.
+### Art direction
+
+Choose the first thing a viewer should remember, then design the whole frame around it. Decide which element owns the space before writing JSX. Let the subject set the mood through type, proportion and colour. For a minimal news brief, frame the story with a prominent editorial headline in sentence case. Write it for a human viewer. Keep it concise and give it room before wrapping. Avoid stacking a kicker, title and subtitle that all say the same thing.
+
+- For a comparison with a clear leader, a decisive result or a standout change, compose two distinct reads. First a freestanding display of the result, several times the label size, with its subject. Then the supporting comparison. A highlighted row alone is insufficient. Give it a short, closely attached explanation in plain language. Group the supporting evidence into a quieter, tighter block on the same canvas. Let the blocks balance through negative space. Never bury the answer in a row or give a generic title more weight.
+- When the relationship itself is the story, let the plot, route, interval or paired comparison fill the stage. Give peers equal visual weight. A tie has no favourite. A sequence needs a reading direction. Keep overlays local to the requested area.
+- Make hierarchy visible at thumbnail size. Use one uninterrupted ground, ink with strong contrast, legible secondary text and one purposeful accent unless the content demands more. Echo the accent between the key fact and the corresponding mark. Keep the data marks substantial enough to survive downscaling. Reserve hairlines for separators. Label marks directly. Pair status colour with words.
+- Use a shared margin and align neighbouring groups by their optical centres or baselines. Leave a clear band of air around the headline. Group a figure with its meaning, leaving at least a label’s cap height clear of neighbouring ink. Give the supporting graphic enough room to read on its own. Remove boilerplate, how-to-read copy, repeated units and redundant subtitles. Keep attribution quiet. Use only dates grounded in source data. Reserve muted ink for nonessential context. Give comparison labels clear contrast and emphasize the selected mark’s label too.
+
+Use the single workflow preview to check the silhouette and small type. If the main fact disappears at a glance, simplify the competing detail. If one side feels stranded, move the related blocks together.
+
+### Measurement
+
+- Use one coordinate system per comparison. Length starts at zero. Signed lengths share a zero. For positions or intervals map actual values to one axis, label its limits and units, and place equal differences equal distances apart. Distinguish an unknown observation from a measured zero. Break the line across unknowns. A point is not an interval. Mark a missing observation at its own position. Only shade or report a duration when both boundaries of the event are known. Surrounding observations do not establish those boundaries.
+- Label the marks directly. Reserve space for the longest label and extreme values before allocating the plot. For dense material simplify the copy and remove decoration first. Keep each line of copy responsible for a distinct fact. Omit a caption if the marks already say it.
 
 ### Type
 
-- Set `fontFamily` explicitly on every Text, Number and Clock, including repeated rows, small units and the footer. An implicit family renders inconsistently.
-- Pick the voice from the brief. Editorial, elegant, cultural, literary, feature or documentary: set the headline, lead figure or name in Newsreader 400, with Figtree for everything around it. Sports, transit, schedules and dense tables: Figtree 400/500/600/700 throughout. Avoid synthetic weights.
-- In a web layer, a family name alone downloads nothing: import `https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:wght@400&display=swap` in its CSS.
-- Starting sizes at HD: headline 68–82, lead figure 220–270, outcome or row labels 30–38, metadata 24. Side margins about 96.
+Set fontFamily explicitly, including repeated rows, units and sources. For editorial graphics pair Newsreader 400 at display scale with Figtree for supporting text and figures. For sport or technical content a strong sans display may suit better. Honour a supplied face first. Web layers import https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:wght@400&display=swap in CSS.
 
-### Numbers
+Choose sizes for the viewing distance. Scale display type to the available space. At 1920×1080 aim for 36–44 px labels and 28–32 px context. Give essential text strong light–dark contrast (aim for 4.5:1 or better). Give peer values matching sizes and baselines. Keep text title-safe. Give numeric columns a shared right edge with numeric Text width, maxLines={1} and textAlign:"right". For a display figure, reduce the visual weight of its unit or suffix. If the width is predictable, set the unit around half size and align the ink bottoms. For split Newsreader 400 at lineHeight 1, offset the smaller run down by 0.74 times the size difference. If digit widths are uncertain, keep the unit in the same run.
 
-- Right-align a numeric column with a fixed box: `<Text x={R-130} width={130} y={top} maxLines={1} style={{textAlign:"right",fontFamily:"Figtree",fontSize:26}}>{row.valueText}</Text>`. Text has no `w`. Use one right edge R for every value, rail end and date in that column.
-- A smaller unit sits on the digits' baseline. Newsreader 400 with lineHeight 1 puts digit bottoms near y + 0.74 × fontSize, so a unit in the same family moves down by 0.74 × the size difference. Nest it at about 40 % of the digit size, a few pixels after the digits; place it from the digit count, not a fixed three-digit slot.
-- Rank on raw values, then round. Show a positive value below 1 % as `<1%`; zero stays zero. Budget room for the largest possible value (100 %, three digits).
-- Every number in the brief appears exactly as given. Totals, bar lengths, emphasis and captions derive from the same rows, so they can't disagree when the data changes.
+### Evidence and updates
 
-### Form
+Keep the supplied precision when it distinguishes observations. Compare, calculate and position from raw values, then round for display. Keep units consistent. Show a part of a whole only with a known denominator. Use the actual decision rule. Avoid implying that bigger is better.
 
-Choose the form from the relationship, not a big number by default: a scoreline for two rivals on equal footing, a time column for schedules, a bar chart from zero for comparisons, a real time axis for a trend, a whole with labelled parts only when the denominator is known, signed bars around zero for gains and losses. Build around one takeaway that stays true if the next update reverses it, and don't repeat the headline's conclusion in a caption.
+When data can change, keep the headline neutral or bind its claim. Derive a single summary from the same rows as the comparison and bind its value and subject together. Check that the story still holds after a ranking reversal. Bind changing facts to stable row IDs and handle a new leader, missing rows and ties. Keep a compact source line with observation time when supplied. Include a verified trend or scale cue when it helps interpret a changing figure. Hide stale values or identify their time. Keep operator notes off air.
 
-- Zero has zero length. Label marks directly; skip legends, badges, recap panels, fake status dots and duplicate figures.
-- One ground, one primary ink, one supporting ink, a quiet rail and one accent with a stable meaning. Pair any status colour with words. Increase is not automatically good.
-- A source line where a source is given, with the observation time, never a running clock. Keep URLs and API paths off screen.
-- Title-safe margins, nothing clipped, no overlaps. A lower third or bug leaves the rest of the frame transparent.
-- Data that is missing or stale: keep the last value with its time, or hide the layer. Never a wall of dashes, and never a note to the operator on air.
+### Reference pictures
 
-### Matching a reference picture
-
-Rebuild from an empty frame at one scale (a crop scales by design width ÷ visible width on both axes; never stretch it). Copy margins, baselines, right edges, rule weights, colours and faces; disclose a substituted font. Keep text and data marks editable: no screenshot background, no baked values. Compare the settled render against the reference once (`compare` overlays it at 50 %), fix what differs and stop. Ignore browser chrome and cursors.
-
-### Odds boards
-
-Use an explicitly requested brand first. For an original TV odds board use Google Fonts Newsreader at weight 400 for the headline and lead figure, Figtree 400 for context, 500 for labels and 600 for emphasis. Set fontFamily explicitly on every Text and Number, including repeated rows, small units and the footer. Check types/fonts for availability. Newsreader keeps equal digit advances. Reserve Buenard for a literary title when requested. Its old-style numerals descend unevenly. Keep Figtree for percentages in tight columns. For a web source load the actual faces in styles via https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:wght@400&display=swap . A family name alone does not download the font. Inspect after load. Avoid synthetic weights. Test 1%, 78% and 100% in the same box.
-
-For minimal TV odds use one wide headline above a single shared comparison area. The lead number is the optical anchor. Nest its unit at about 40% of its size on the same baseline. Follow with the outcome in plain language and a quieter 24-hour movement if available. Reserve the other side for a fixed-order field of directly labeled bars. Keep series color meaningful and emphasis tied to the current leader. Preserve real breathing room. Remove recap panels, badges, repeated kickers and duplicate figures. Do not copy a specific layout when another format is requested.
-
-For a 1920 × 1080 minimal bulletin try 96 px side margins, a 68–82 px headline, a 220–270 px lead, 30–38 px outcome labels and 24 px metadata. Keep generous space between the title and the comparison. Align the visual centers of the answer and chart. Let rows fill the available height evenly. A fine footer rule can anchor the page. Remove decorative frames, fake status dots, repeated legends and redundant titles.
-
-### Odds board measurements
-
-These measurements apply to a five-outcome odds graphic only; scale them to the brief.
-
-For minimal TV odds use a two-line chart row. Put label and right-aligned value at the same y and size, then a full-width rail 40px below them. Never squeeze the rail between texts. Use a short question, opposing top metadata, a warm coral accent on charcoal and one fine source rule. For Newsreader 400 lineHeight 1, use Text for both digits and unit. At HD a strong starting pair is 256px digits at y=432 and a 102px % at y=546 (measured ink bottom y+0.74×size). Put outcome at y=662. Start digits at the left margin, place the unit dynamically at x + 0.567 × fontSize × digit count + 5. Avoid a fixed three-digit slot that indents a two-digit lead. Keep 5 rails about 950px wide on 76px centers. Scale to the brief and defer to a supplied image.
-For minimal TV odds at 1920×1080 use this optical grid unless the brief or image differs. For a screenshot scale its anchors first. Match visible ink, not CSS boxes. In native Newsreader 400 with lineHeight 1, a 31-character mixed-case question typically spans 13.8 em and ink starts about 0.03 em below y. For a 1050 px headline whose ink starts at 150 use size 76, y=148. Do not rely on tracking to shrink it. For Figtree on the outcome use 36 at y=660. Right-align period and observation date over the end of the plot. A 24px Figtree row label uses about 18px of cap height. Use an unboxed top line, a single quiet source rule at 970, and one warm coral highlight on charcoal. For a clear favorite keep whole points in the lead and rows, show positive subpercent values as <1%, and draw the raw fraction × rail width without a constant offset. Rank before rounding. Derive label, accent, unit x and daily change from the same winner. When daily change is missing omit it. For native binary JSON strings validate the full two-item array with anchored regex for Yes/No or No/Yes and both prices, select by side, reject out-of-range values. No split on quotes.
-
-For a large split figure, fit the digits to their measured width, leave a small optical gap to the unit and match their ink bottoms. Newsreader 400 with lineHeight 1 puts lining digit bottoms near y + 0.74 × fontSize. Use the same family and lineHeight for a smaller percent sign, compensate y by 0.74 × the size difference. Verify the baseline in the actual render. Budget for three digits. Avoid floating digits and units positioned by guesswork.
-
-Center the plot on the lead block including its caption. With five outcomes start the first label near y=414, its rail at 454, and repeat every 76px. Keep the question conversational. Use a single small section label, opposite the period. Put a short source and compact volume on the left of the footer, observation date flush right. Keep the URL in the connection. Never print a raw API path or a long event slug. Avoid a technical explanation of pricing in the graphic. Let the bar lengths and labels explain the comparison. Preserve semantic order across refreshes.
-
-For native two-outcome feeds with encoded string arrays use this formula pattern after inspecting a real row. No assumed order or single-space dependency. Handle invalid or absent rows before selecting a leader.
-
-~~~ts
-const side = /^\s*\[\s*"(Yes|No)"\s*,\s*"(Yes|No)"\s*\]\s*$/.exec(String(m.outcomes))
-const pair = /^\s*\[\s*"(\d+(?:\.\d+)?)"\s*,\s*"(\d+(?:\.\d+)?)"\s*\]\s*$/.exec(String(m.outcomePrices))
-const valid = side && side[1] !== side[2] && pair && Number(pair[1]) <= 1 && Number(pair[2]) <= 1
-const price = valid ? Number(pair[side[1] === "Yes" ? 1 : 2]) : null
-~~~
-
-### Editorial check for market probabilities
-
-- Use the supplied market description to write a question in natural English. Under the figure name the outcome, then report a signed 24-hour change in percentage points when the winning row has a finite oneDayPriceChange. Multiply that fraction by 100. Verify the actual leader's row even if a probe only shows the first market. Avoid redundant copy such as “Market’s favourite outcome”, “Probability of each outcome” and “Live odds”. Show the source and observation time instead. Never substitute a weekly change for a daily one.
-- Format the raw fraction before rounding. Use price > 0 && price < 0.01 ? "<1%" : Math.round(price * 100) + "%". Test 0.0065 → <1%, 0.0135 → 1%, 0 → 0%. Keep exact zero empty. For a reference preserve tiny visible marks, with no added length for ordinary values. For original compositions use the full fraction on the same scale for each rail.
-- Never use the first row as the favorite without comparing every price. Key labels to market identity. If the favorite changes, retest the caption, daily movement and accent. Keep the date faithful to a reference for comparison only. In an operational graphic use the event month and year when exact meeting days are unverified.
-
-### Ownership
-
-One source per observation, one calculation that produces every displayed string and length, and the frame only binds them. Controls hold operator choices. Editing an existing graphic keeps its styling, ids and controls, and changes one region at a time.
+Match the reference over house style. Map the intact dimension with one scale, infer the crop and ignore viewer controls. Preserve optical widths, baselines, whitespace, rules and colour. Rebuild editable text and marks, disclose font substitutions and keep changing values bound. Use the workflow's one preview for the comparison. Fix visible discrepancies and stop.
 
 ## Workflow
+
+0. Figures from a link, feed or market in the brief come from a table that Streamloop's servers fetch and refresh, bound into the frame: load the scene-data-and-script skill before the first frame. Never type numbers you could fetch.
 
 1. `stream_get` gives a scene stream's `sceneId`; null means a video loop, which can't become a scene.
 2. `types/*` and `element/<Type>` describe every prop, binding, helper and example for this scene; trust them over memory. Guard each `scene_set` with `basedOnVersionId`.
