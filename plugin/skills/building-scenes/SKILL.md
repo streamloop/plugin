@@ -8,13 +8,13 @@ A scene (`scn_…`) is frames (one on air at a time) plus sources, components, c
 
 ## Visual design
 
-Start with the relationship the viewer needs to see with the sound off. Use the brief's format, brand and language. Default to a single frame. Preserve the surrounding design on a small edit.
+Start with the relationship the viewer needs to see with the sound off. Use only facts supplied or verified. Keep the brief’s format, brand and language. Never invent filler copy, timing, taglines or live status to fill space. Default to a single frame. Preserve the surrounding design on a small edit.
 
 ### Art direction
 
 Choose the first thing a viewer should remember, then design the whole frame around it. Decide which element owns the space before writing JSX. Let the subject set the mood through type, proportion and colour. For a minimal news brief, frame the story with a prominent editorial headline in sentence case. Write it for a human viewer. Keep it concise and give it room before wrapping. Avoid stacking a kicker, title and subtitle that all say the same thing.
 
-- For a comparison with a clear leader, a decisive result or a standout change, compose two distinct reads. First a freestanding display of the result, several times the label size, with its subject. Then the supporting comparison. A highlighted row alone is insufficient. Give it a short, closely attached explanation in plain language. Group the supporting evidence into a quieter, tighter block on the same canvas. Let the blocks balance through negative space. Never bury the answer in a row or give a generic title more weight.
+- For a comparison with a clear leader, a decisive result or a standout change, compose two distinct reads. First a freestanding display of the result, several times the label size, with its subject. Then the supporting comparison. A highlighted row alone is insufficient. Give it a short, closely attached explanation in plain language. Group the supporting evidence into a quieter block on the same canvas. Keep each label close to its mark. For length comparisons with long labels or a narrow plot, place the label and right-aligned value together immediately above their mark. Use a consistent small gap to the mark and a larger gap to the next pair. For a table, preserve shared columns instead. Let the blocks balance through negative space. Never bury the answer in a row or give a generic title more weight.
 - When the relationship itself is the story, let the plot, route, interval or paired comparison fill the stage. Give peers equal visual weight. A tie has no favourite. A sequence needs a reading direction. Keep overlays local to the requested area.
 - Make hierarchy visible at thumbnail size. Use one uninterrupted ground, ink with strong contrast, legible secondary text and one purposeful accent unless the content demands more. Echo the accent between the key fact and the corresponding mark. Keep the data marks substantial enough to survive downscaling. Reserve hairlines for separators. Label marks directly. Pair status colour with words.
 - Use a shared margin and align neighbouring groups by their optical centres or baselines. Leave a clear band of air around the headline. Group a figure with its meaning, leaving at least a label’s cap height clear of neighbouring ink. Give the supporting graphic enough room to read on its own. Remove boilerplate, how-to-read copy, repeated units and redundant subtitles. Keep attribution quiet. Use only dates grounded in source data. Reserve muted ink for nonessential context. Give comparison labels clear contrast and emphasize the selected mark’s label too.
@@ -26,11 +26,23 @@ Use the single workflow preview to check the silhouette and small type. If the m
 - Use one coordinate system per comparison. Length starts at zero. Signed lengths share a zero. For positions or intervals map actual values to one axis, label its limits and units, and place equal differences equal distances apart. Distinguish an unknown observation from a measured zero. Break the line across unknowns. A point is not an interval. Mark a missing observation at its own position. Only shade or report a duration when both boundaries of the event are known. Surrounding observations do not establish those boundaries.
 - Label the marks directly. Reserve space for the longest label and extreme values before allocating the plot. For dense material simplify the copy and remove decoration first. Keep each line of copy responsible for a distinct fact. Omit a caption if the marks already say it.
 
-### Type
+### Typography and spacing
 
-Set fontFamily explicitly, including repeated rows, units and sources. For editorial graphics pair Newsreader 400 at display scale with Figtree for supporting text and figures. For sport or technical content a strong sans display may suit better. Honour a supplied face first. Web layers import https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:wght@400&display=swap in CSS.
+Design the negative space as carefully as the lettering. For a full screen, establish a shared outer inset. Treat the headline, main composition and source as bands. Give a short headline the full measure so it can breathe on one line. Set display headlines with slightly tight tracking. If using a section label, space its capitals out and let it sit lightly above the headline. Measure the remaining vertical space after the heading and any source. Centre the tallest content block in that space and align its peers to the same centre. Balance the open space above and below the composition. Align a focal number and caption as one group with the middle of the supporting marks. Avoid stranding the caption below the number or leaving the bottom third empty. Balance adjacent blocks by the centres of their visible ink. Do not start a chart beside the headline and leave a hole beneath it. For titles, posters and overlays use the requested form instead.
 
-Choose sizes for the viewing distance. Scale display type to the available space. At 1920×1080 aim for 36–44 px labels and 28–32 px context. Give essential text strong light–dark contrast (aim for 4.5:1 or better). Give peer values matching sizes and baselines. Keep text title-safe. Give numeric columns a shared right edge with numeric Text width, maxLines={1} and textAlign:"right". For a display figure, reduce the visual weight of its unit or suffix. If the width is predictable, set the unit around half size and align the ink bottoms. For split Newsreader 400 at lineHeight 1, offset the smaller run down by 0.74 times the size difference. If digit widths are uncertain, keep the unit in the same run.
+Set fontFamily and colour explicitly everywhere. In editorial work pair Newsreader 400 for headline and lead numerals with Figtree for labels and prose. Let a sports or technical brief use a strong sans display. Honour a supplied face first. Web layers import https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:wght@400&display=swap in CSS.
+
+- Give display lettering a tight line height (1–1.08). Keep labels at reading weight and use tracking sparingly on short uppercase cues. At 1920×1080 aim for 40–46 px labels and 32–36 px context. Give captions and sources enough contrast to survive a small preview. Shorten secondary copy before shrinking it. Give essential text strong contrast. Leave a small consistent gap within a group, two or three times that between groups. Check the visible ink, including descenders.
+- Set a freestanding measurement as a pair of direct children of a row Stack with align="baseline". This applies to compact symbols too, including a percent sign. Keep the digits large and the unit at about 45% of their size, lighter in colour. Use natural widths for changing values. No wrappers, manual offsets or padding between baselines. Keep the number and unit separate in the data too. Substitute the scene’s values and colours in this example:
+
+```jsx
+<Stack direction="row" align="baseline" gap={4}>
+  <Text style={{fontFamily:"Newsreader",fontWeight:400,fontSize:240,lineHeight:1,color:"#F8F7F2"}}>36</Text>
+  <Text style={{fontFamily:"Newsreader",fontWeight:400,fontSize:108,lineHeight:1,color:"#B1B9C4"}}>km</Text>
+</Stack>
+```
+
+Keep ordinary chart and table values in one run. Right-align numeric Text with numeric width, maxLines={1} and textAlign:"right". Use the same baseline and weight for peers.
 
 ### Evidence and updates
 
