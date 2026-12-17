@@ -1,0 +1,19 @@
+{
+  "name": "streamloop",
+  "displayName": "Streamloop",
+  "version": "1.6.2",
+  "description": "Build live scenes, arrange 24/7 video playlists and manage broadcasts in your Streamloop workspace.",
+  "author": { "name": "Streamloop" },
+  "homepage": "https://streamloop.app/docs/use-with-ai",
+  "repository": "https://github.com/streamloop/plugin",
+  "license": "MIT",
+  "keywords": ["live streaming", "playlists", "broadcast", "overlays", "YouTube", "Twitch", "RTMP"],
+  "logo": "plugin/assets/logo.svg",
+  "skills": [
+    "plugin/skills/building-scenes",
+    "plugin/skills/running-loops",
+    "plugin/skills/scene-data-and-script",
+    "plugin/skills/streamloop"
+  ],
+  "mcpServers": "./plugin/.mcp.json"
+}

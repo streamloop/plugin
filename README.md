@@ -22,6 +22,22 @@ Start a fresh session and connect Streamloop when prompted. Check the installed 
 
 Open `/mcp`, select Streamloop and sign in.
 
+### Grok Build and Grok Bot
+
+For [Grok Build](https://docs.grok.com/build/overview) in the terminal, review the [plugin files](plugin/) and [manifest](.cursor-plugin/plugin.json), then install the four skills and the hosted MCP connection.
+
+```sh
+grok plugin install streamloop/plugin --trust
+grok inspect
+grok mcp doctor streamloop
+```
+
+Start `grok` and open `/mcps` to sign in to Streamloop. In the Grok Build editor, you can also import the repository root from disk under **Customize** if local plugins are enabled. Check for four skills and one Streamloop server. Choose one installation method to avoid duplicate tools.
+
+For [Grok Bot](https://docs.grok.com/grok-bot/computer-and-apps#connect-an-app) on desktop, open **Connect apps → Add a custom connector**. Name it **Streamloop**, choose **Remote HTTPS** and enter `https://mcp.streamloop.app/mcp`. Leave headers and client credentials blank. Choose **Add plugin** and sign in through Streamloop. This connection provides the hosted tools. Apps are available to all Bots on the same account.
+
+Streamloop uses OAuth at `https://auth.streamloop.app`. Choose a test workspace and ask “List my Streamloop streams and tell me which are live.” Compare the answer with the [dashboard](https://streamloop.app/loops). An empty workspace should return no streams. For an existing draft, ask “Check whether this draft is ready to go live. Leave it off air.” Check that the draft and its schedule stay unchanged.
+
 ### Other clients
 
 For a remote MCP connection in a compatible client, use `https://mcp.streamloop.app/mcp` and OAuth. In [ChatGPT Plugins](https://chatgpt.com/plugins), accounts with custom MCP access can choose **Add custom MCP server**. Use dynamic client registration if asked. A direct connection gives the client the hosted tools. The plugin also supplies the skills in this repository.
@@ -87,7 +103,7 @@ For motion, follow `links.studio` and choose **Present** in Studio. Keep the lin
 
 ## Source and support
 
-The release copies `plugin/streamloop/` from the Streamloop Live Scene repository into `plugin/` here. The skills are written for external clients and rely on the hosted tools for reference detail. The [OpenAI packaging script](tools/package_openai.py) builds the compatibility ZIP with explicit OAuth settings. From the repository root, use Python 3.9 or later.
+The release copies `plugin/streamloop/` from the Streamloop Live Scene repository into `plugin/` here. When updating the mirror, match the version and skill paths in [the Grok Build manifest](.cursor-plugin/plugin.json) to the release. The skills are written for external clients and rely on the hosted tools for reference detail. The [OpenAI packaging script](tools/package_openai.py) builds the compatibility ZIP with explicit OAuth settings. From the repository root, use Python 3.9 or later.
 
 ```sh
 python3 -B -m unittest discover -s tools
