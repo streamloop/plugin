@@ -25,6 +25,8 @@ Read the matching `types/*` and `source/<kind>` before writing. Layout and publi
 
 ## Media sources
 
+- To use an attached clip or audio bed, follow the streamloop attachment steps, read `source/file` and use the ready `obj_…` ID in `src`. For an audio bed set `audioOnly`. An image belongs in the frame. Use a data source for tables.
+
 - Branch on `status !== "live"`, not on `down`: a feed is `waiting`, not `down`, after a normal encoder disconnect.
 - A designed "back soon" card is a frame branch: `{sources.cam.status === "live" ? <Video source="cam" …/> : <Stack …>…</Stack>}`. A source `fallback` only gives a plain slate.
 - Keep the literal `<Video source="…">` in the frame even while a fallback branch shows: a status expression alone doesn't start the feed. A take waits up to 5 s for sources unless the frame was cued.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "streamloop",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "description": "Build live scenes, arrange 24/7 video playlists and manage broadcasts in your Streamloop workspace.",
   "author": {
     "name": "Streamloop",
@@ -27,7 +27,7 @@
       "interface": {
         "displayName": "Streamloop",
         "shortDescription": "Create live video streams",
-        "longDescription": "Design a live scene for your channel or turn a video playlist into a 24/7 stream. Build graphics that update from an authorized data source, preview a frame in chat and open the scene in Streamloop Studio.\n\nImport media you have rights to use, arrange playlists, link saved destinations and check what a stream needs before it can go live. You can also schedule broadcasts, manage live output and check credit usage.\n\nSign in with a Streamloop account and choose which workspaces to share. Streaming, media preparation and Smart order requests can use existing workspace credits. Set up stream keys privately in Streamloop. Publishing a scene updates any stream already showing it. Starting a broadcast is a separate action.",
+        "longDescription": "Design a live scene for your channel or turn a video playlist into a 24/7 stream. Build graphics that update from an authorized data source, preview a frame in chat and open the scene in Streamloop Studio.\n\nSave supported chat attachments or import media you have rights to use. Arrange playlists, link saved destinations and check what a stream needs before it can go live. You can also schedule broadcasts, manage live output and check credit usage.\n\nSign in with a Streamloop account and choose which workspaces to share. Streaming, media preparation and Smart order requests can use existing workspace credits. Set up stream keys privately in Streamloop. Publishing a scene updates any stream already showing it. Starting a broadcast is a separate action.",
         "developerName": "Streamloop",
         "category": "Creativity",
         "capabilities": [
@@ -102,7 +102,7 @@
         "commerce_description": "The plugin operates an existing Streamloop account. Streaming, media preparation and Smart order requests can use existing workspace credits. The plugin reports balance and usage and offers no purchases, top-ups, subscription changes or checkout links."
       },
       "publication": {
-        "release_notes": "Streamloop 1.5.3 adds pre-publish checks for typography, spacing and live data bindings, and removes the RTMP destination instruction from running-loops."
+        "release_notes": "Streamloop 1.6.0 can save supported ChatGPT attachments to your workspace library. Use a logo or background in a draft scene, or add a ready audio or video file to a playlist."
       }
     }
   }

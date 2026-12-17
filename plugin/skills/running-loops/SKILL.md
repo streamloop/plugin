@@ -8,6 +8,7 @@ A loop plays its video playlist (and optional audio playlist) to its linked dest
 
 - A "can it go live" question needs only `stream_preflight_check` and an explanation of each issue; change nothing.
 - Check `upload_list` and the target playlist before importing again.
+- For attached audio or video, follow the streamloop attachment steps. Verify the ready file matches the playlist kind, then add its `id` as `objectId`. Read back the playlist and check the position and count. Images belong in scenes or thumbnails.
 - Direct upload: PUT parts in order, then `upload_complete`. Keep signed URLs out of messages; without a secure way to send the file, have the user upload in the Streamloop library.
 - Start every `playlist_patch` with the `/version` test so a concurrent edit is refused; on `CONFLICT`, read again and rebuild the patch.
 - Rule-based order ("a jingle every 5 songs"): `custom_order_create` with the `playlistId`. A `MESSAGE` status is a question for the user.
