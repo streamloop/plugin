@@ -12,5 +12,5 @@ A loop plays its video playlist (and optional audio playlist) to its linked dest
 - Direct upload: PUT parts in order, then `upload_complete`. Keep signed URLs out of messages; without a secure way to send the file, have the user upload in the Streamloop library.
 - Start every `playlist_patch` with the `/version` test so a concurrent edit is refused; on `CONFLICT`, read again and rebuild the patch.
 - Rule-based order ("a jingle every 5 songs"): `custom_order_create` with the `playlistId`. A `MESSAGE` status is a question for the user.
-- Use the user’s explicit time zone or offset first. When no zone is given, check `settings_read` and confirm the date, local time, named zone and UTC offset before scheduling. Clarify a missing or repeated hour at a daylight saving transition. A schedule uses a fixed UTC offset, so a 9 pm start at `-05:00` runs at 10 pm once clocks go forward. Read `scheduledUTC` back in the user’s time.
+- A schedule's UTC offset is fixed, so after a daylight-saving change the window moves an hour in the user's day: name the shifted local time (a `-05:00` 9 pm start runs at 10 pm once clocks go forward). Read `scheduledUTC` back in the user's time.
 - YouTube: confirm the channel with the user before creating the destination. Changing `runBackupStream` while live changes YouTube delivery: confirm first.
