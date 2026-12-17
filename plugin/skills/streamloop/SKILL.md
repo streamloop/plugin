@@ -8,9 +8,13 @@ Streamloop runs live video in the cloud. The dashboard calls a stream a **loop**
 
 ## Connecting and workspaces
 
-The user authorizes workspaces through the client's OAuth flow. Never ask for passwords, tokens, private URLs or stream keys in chat. `workspace_list` shows the approved workspaces and the active one. `workspace_switch` changes the selection for every chat sharing this connection, so switch only when the user asks. An unlisted workspace needs a reconnect. Follow `stream_list` pagination to the end before saying a stream is missing.
+The user authorizes workspaces through the client's OAuth flow. Never ask for passwords, OAuth tokens or private URLs in chat. `workspace_list` shows the approved workspaces and the active one. `workspace_switch` changes the selection for every chat sharing this connection, so switch only when the user asks. An unlisted workspace needs a reconnect. Follow `stream_list` pagination to the end before saying a stream is missing.
 
-For a new custom RTMP or RTMPS destination, share the loop’s dashboard link. The user selects **Add destination → Connect new destination → Custom RTMP** and saves the settings privately. Check `destination_list` and `stream_get` afterward because the dashboard can link it during setup. Reuse an existing destination by ID.
+## RTMP and RTMPS destinations
+
+- Reuse saved destinations by ID. In ChatGPT, never request or pass a stream key. Always use the dashboard for creation and key changes.
+- In Claude and other clients, check the available tools first. If the user chooses direct setup, use `destination_create_rtmp` with `name`, `rtmpUrl` and the user-supplied `rtmpKey`. For a replacement, confirm the destination and use `destination_update` with `id` and `rtmpKey` only if its schema accepts that field. Explain that direct entry can leave a key in chat history. Never repeat the key or put it in another field, tool or saved preference.
+- If direct setup is unavailable or the user prefers private entry, share the loop’s dashboard link. For a new destination choose **Add destination → Connect new destination → Custom RTMP**. For rotation edit the saved destination. Check `destination_list` and `stream_get` before linking because dashboard setup can already link the destination.
 
 ## Two kinds of stream
 

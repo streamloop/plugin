@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "streamloop",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Build live scenes, arrange 24/7 video playlists and manage broadcasts in your Streamloop workspace.",
   "author": {
     "name": "Streamloop",
@@ -102,7 +102,7 @@
         "commerce_description": "The plugin operates an existing Streamloop account. Streaming, media preparation and Smart order requests can use existing workspace credits. The plugin reports balance and usage and offers no purchases, top-ups, subscription changes or checkout links."
       },
       "publication": {
-        "release_notes": "Streamloop 1.7.0 adds a scene inspector for comparing frames, layers and revisions. In supported chats, select a stream, scene or media file with a mention. Open Streams to check playlists, readiness and imports. Save defaults for new streams, scheduling time zone and scene previews."
+        "release_notes": "Streamloop 1.7.1 clarifies how to set up RTMP destinations. ChatGPT users add and update keys privately in the dashboard."
       }
     }
   }

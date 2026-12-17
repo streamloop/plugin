@@ -4,7 +4,7 @@ Create a live scene, turn your videos into a 24/7 playlist or check a broadcast 
 
 ## Connect
 
-Sign in to Streamloop through the OAuth window and select the workspaces you want to share. Review the permissions before choosing **Allow**. Keep passwords, camera credentials and stream keys out of chat. Add RTMP destinations privately in the dashboard.
+Sign in to Streamloop through the OAuth window and select the workspaces you want to share. Review the permissions before choosing **Allow**. Keep passwords and camera credentials out of chat. To keep a stream key out of chat history, use **Add destination → Connect new destination → Custom RTMP** in the dashboard. In Claude and other clients that offer direct RTMP setup, you can also supply the destination key for Streamloop to save or replace. ChatGPT requires the dashboard for both actions.
 
 In Claude Code, run `/plugin marketplace add streamloop/plugin` followed by `/plugin install streamloop@streamloop`. In a client with the plugin installed, open its connection settings to authorize Streamloop.
 
