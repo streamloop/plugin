@@ -60,8 +60,11 @@ Match the reference over house style. Map the intact dimension with one scale, i
 
 1. `stream_get` gives a scene stream's `sceneId`; null means a video loop, which can't become a scene.
 2. `types/*` and `element/<Type>` describe every prop, binding, helper and example for this scene; trust them over memory. Guard each `scene_set` with `basedOnVersionId`.
-3. Check each frame once with `scene_get { as: "image" }`; fix the reported `issues` (cut-off text, title-safe, overlaps) and stop. Report only what the picture and its `drawn`/`notDrawn` lists show: a branch that isn't on screen in the preview (a fallback card while the feed is live) is unverified, so say so.
-4. Publish only when asked. There is no dry run: compare the draft with `state: "published"` and say what will change.
+3. Preview each frame once with `scene_get { as: "image" }`. Fix reported issues such as clipped text, overlaps and content outside the title-safe area. Use the picture and the `drawn` and `notDrawn` lists to report what you verified. Flag any unseen branches as unverified.
+4. **Before publishing**
+   - Inspect the same preview for visual hierarchy, typography, alignment and spacing. Fix any problems you see.
+   - When the scene shows changing information, verify that the displayed values and graphics are bound to live sources. Never substitute placeholder data. Follow `scene-data-and-script` to import and refresh sources such as JSON feeds and Google Sheets.
+   - Publish only when asked. There is no dry run. Compare the draft with `state: "published"` and say what will change.
 5. Show the result with `scene_preview` and the Studio link, keeping its `#frame/…` fragment.
 
 ## After publishing
