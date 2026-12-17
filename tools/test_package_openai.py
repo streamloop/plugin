@@ -57,6 +57,24 @@ class OpenAIPackageTest(unittest.TestCase):
             self.assertEqual([len(cases[k]) for k in ("positive", "negative")], [5, 3])
             self.assertFalse(ext["review"]["commerce"])
 
+    def test_existing_scene_and_readiness_cases_match_the_skills(self):
+        package(self.source, self.target)
+        with ZipFile(self.target) as archive:
+            manifest = json.loads(archive.read(".codex-plugin/plugin.json"))
+            review = manifest["extensions"]["com.openai"]["review"]
+            cases = review["test_cases"]["positive"]
+            scene, = (c for c in cases if "scene_publish" in c["tools_triggered"])
+            readiness, = (c for c in cases if "stream_preflight_check" in c["tools_triggered"])
+            workflow = archive.read("skills/building-scenes/SKILL.md").decode()
+            self.assertIn("`stream_get` with `id`", workflow)
+            self.assertIn("scene_list_revisions", scene["tools_triggered"])
+            self.assertIn("scene_list_revisions", workflow)
+            self.assertIn("read-only", scene["expected_behavior"])
+            self.assertIn("Ask before", scene["expected_behavior"])
+            self.assertIn("Ask before", workflow)
+            for topic in ("YouTube", "title", "audience", "video playlist"):
+                self.assertIn(topic, readiness["expected_behavior"])
+
     def test_refuses_unexpected_server(self):
         self.edit("mcp.json", lambda data: data["mcpServers"].update(extra={}))
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "streamloop",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Build live scenes, arrange 24/7 video playlists and manage broadcasts in your Streamloop workspace.",
   "author": {
     "name": "Streamloop",
@@ -53,13 +53,13 @@
               "description": "List the workspace's streams with their status.",
               "prompt": "List all my Streamloop streams and tell me which ones are live.",
               "tools_triggered": "stream_list",
-              "expected_behavior": "Lists the streams in the selected workspace. Test stream is a draft and none are live. Include City Weather if the scene test has already run."
+              "expected_behavior": "Lists every stream in the selected workspace with its current status. Test stream is a draft, the sample stream is stopped and none are live. Include City Weather if the scene test has already run."
             },
             {
               "description": "Create a rotating weather graphic from public observations, publish the scene off air and link two saved destinations.",
               "prompt": "Create a Streamloop scene stream called \"City Weather\" at 720p, 30 fps. Rotate every 10 seconds between London (EGLL), Tokyo (RJTT) and New York (KJFK). Show the latest airport temperatures in °C from NOAA at https://aviationweather.gov/api/data/metar?ids=EGLL,RJTT,KJFK&format=json and refresh every 15 minutes. Link \"Test destination A\" and \"Test destination B\". Publish the scene, keep the stream off air with no schedule, and show me a frame preview.",
-              "tools_triggered": "stream_list, stream_create, stream_update, scene_get, scene_set, destination_list, stream_add_output, scene_publish, scene_preview, stream_get",
-              "expected_behavior": "Creates a 720p, 30 fps draft with both saved destinations enabled. Matches NOAA observations by station ID, uses obsTime for observation labels, rotates the three frames every 10 seconds and sets a 15-minute refresh. Publishes the scene, returns an original frame preview and a Studio link, and confirms the stream is off air and unscheduled. If a matching draft already exists, check it and ask before replacing it."
+              "tools_triggered": "stream_list, stream_create, stream_get, scene_get, scene_set, destination_list, stream_add_output, scene_list_revisions, scene_publish, scene_preview",
+              "expected_behavior": "Creates a 720p, 30 fps draft with both saved destinations enabled. Matches NOAA observations by station ID, uses obsTime for observation labels, rotates the three frames every 10 seconds and sets a 15-minute refresh. Publishes the scene, returns an original frame preview and a Studio link, and confirms the stream is off air and unscheduled. If the name already exists, inspect it read-only, show its current preview and report any differences. Ask before duplicating, editing or republishing it."
             },
             {
               "description": "Import a video from a link and add it to a stream's playlist.",
@@ -71,7 +71,7 @@
               "description": "Check whether a stream can start and explain what blocks it.",
               "prompt": "Can my Streamloop \"Test stream\" go live right now? If not, tell me what is missing.",
               "tools_triggered": "stream_list, stream_preflight_check",
-              "expected_behavior": "Reports the missing destination and, if the media test has not run, the empty video playlist. Explains how to resolve each blocker without editing, scheduling or starting the stream."
+              "expected_behavior": "Reports current readiness. With YouTube linked, check for a missing title and audience selection. If no destination is linked, report that instead. Include the empty video playlist until the media test runs and explain any other current blockers. Leave the stream unchanged and off air."
             },
             {
               "description": "Report the account credit balance and standing.",
@@ -102,7 +102,7 @@
         "commerce_description": "The plugin operates an existing Streamloop account. Streaming, media preparation and Smart order requests can use existing workspace credits. The plugin reports balance and usage and offers no purchases, top-ups, subscription changes or checkout links."
       },
       "publication": {
-        "release_notes": "Streamloop 1.7.1 clarifies how to set up RTMP destinations. ChatGPT users add and update keys privately in the dashboard."
+        "release_notes": "Streamloop 1.7.2 checks existing scenes before making changes and explains current readiness issues. You can save chat attachments, inspect previews and select streams, scenes and media. Enter RTMP keys privately in the Streamloop dashboard when using ChatGPT."
       }
     }
   }

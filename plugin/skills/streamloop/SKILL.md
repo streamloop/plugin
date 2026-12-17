@@ -23,7 +23,9 @@ The user authorizes workspaces through the client's OAuth flow. Never ask for pa
 | `pre_recorded` | A looping video playlist, optional audio playlist | 4K60 | running-loops |
 | `scene` | Frames of graphics, data, live feeds and a script | 1080p60 | building-scenes |
 
-A stream keeps its kind. If the name already exists, ask before creating a duplicate.
+A stream keeps its kind. Pass the `id` from `stream_list` as `id` to `stream_get`. Other tools such as `stream_add_output` use `streamId`.
+
+For a creation request, check for the name first. If it already exists, inspect it read-only. Show the current result if it matches and report any differences. Ask before duplicating, repurposing, editing or republishing it, even if a preview has missing text or layers. You can build and preview a new draft you created for this request.
 
 ## Select an item and set defaults
 

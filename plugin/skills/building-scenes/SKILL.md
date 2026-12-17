@@ -62,13 +62,13 @@ When the user wants the actual logo or background in the scene, follow the strea
 
 ## Workflow
 
-1. `stream_get` gives a scene stream's `sceneId`; null means a video loop, which can't become a scene.
-2. `types/*` and `element/<Type>` describe every prop, binding, helper and example for this scene; trust them over memory. Guard each `scene_set` with `basedOnVersionId`.
-3. Preview each frame once with `scene_get { as: "image" }`. Fix reported issues such as clipped text, overlaps and content outside the title-safe area. Use the picture and the `drawn` and `notDrawn` lists to report what you verified. Flag any unseen branches as unverified.
+1. Call `stream_get` with `id` from `stream_list`. A null `sceneId` means a video loop. If a creation request matches an existing name, inspect the current scene and show its preview. Ask before making changes or publishing again. Report missing fonts or layers without repairing them until the user agrees.
+2. `types/*` and `element/<Type>` describe every prop, binding, helper and example for this scene; trust them over memory. For an existing path, set `basedOnVersionId` in `scene_set` to that exact path’s latest `revision`. Omit it only for a new path.
+3. Preview each frame once with `scene_get { as: "image" }`. When building a new scene or making an approved edit, fix clipped text, overlaps and content outside the title-safe area. Use the picture and the `drawn` and `notDrawn` lists to report what you verified. Flag any unseen branches as unverified.
 4. **Before publishing**
-   - Inspect the same preview for visual hierarchy, typography, alignment and spacing. Fix any problems you see.
+   - Inspect the same preview for visual hierarchy, typography, alignment and spacing. Keep fixes within the requested edit.
    - When the scene shows changing information, verify that the displayed values and graphics are bound to live sources. Never substitute placeholder data. Follow `scene-data-and-script` to import and refresh sources such as JSON feeds and Google Sheets.
-   - Publish only when asked. There is no dry run. Compare the draft with `state: "published"` and say what will change.
+   - Publish only when asked. Check `scene_list_revisions` first. An empty list means this is the first publication. Otherwise compare the draft with `state: "published"` and say what will change.
 5. Show the result with `scene_preview` and the Studio link, keeping its `#frame/…` fragment.
 
 ## After publishing

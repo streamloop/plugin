@@ -6,7 +6,7 @@ description: "Runs a Streamloop 24/7 video loop: importing and uploading media, 
 
 A loop plays its video playlist (and optional audio playlist) to its linked destinations, now or on a schedule, and spends credits while it runs. Confirmation rules: the streamloop skill.
 
-- A "can it go live" question needs only `stream_preflight_check` and an explanation of each issue; change nothing.
+- For readiness, identify the stream and run `stream_preflight_check`. Explain each current blocker and how to resolve it. A linked YouTube destination may still need a title or audience selection. Leave the stream unchanged.
 - Check `upload_list` and the target playlist before importing again.
 - For attached audio or video, follow the streamloop attachment steps. Verify the ready file matches the playlist kind, then add its `id` as `objectId`. Read back the playlist and check the position and count. Images belong in scenes or thumbnails.
 - Direct upload: PUT parts in order, then `upload_complete`. Keep signed URLs out of messages; without a secure way to send the file, have the user upload in the Streamloop library.
