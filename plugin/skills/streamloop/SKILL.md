@@ -8,13 +8,9 @@ Streamloop runs live video in the cloud. The dashboard calls a stream a **loop**
 
 ## Connecting and workspaces
 
-The user authorizes workspaces through the client's OAuth flow. Never ask for passwords, OAuth tokens or private URLs in chat. `workspace_list` shows the approved workspaces and the active one. `workspace_switch` changes the selection for every chat sharing this connection, so switch only when the user asks. An unlisted workspace needs a reconnect. Follow `stream_list` pagination to the end before saying a stream is missing.
+The user authorizes workspaces through the client's OAuth flow. Never ask for passwords, tokens, private URLs or stream keys in chat. `workspace_list` shows the approved workspaces and the active one. `workspace_switch` changes the selection for every chat sharing this connection, so switch only when the user asks. An unlisted workspace needs a reconnect. Follow `stream_list` pagination to the end before saying a stream is missing.
 
-## RTMP and RTMPS destinations
-
-- Reuse saved destinations by ID. In ChatGPT, never request or pass a stream key. Always use the dashboard for creation and key changes.
-- In Claude and other clients, check the available tools first. If the user chooses direct setup, use `destination_create_rtmp` with `name`, `rtmpUrl` and the user-supplied `rtmpKey`. For a replacement, confirm the destination and use `destination_update` with `id` and `rtmpKey` only if its schema accepts that field. Explain that direct entry can leave a key in chat history. Never repeat the key or put it in another field, tool or saved preference.
-- If direct setup is unavailable or the user prefers private entry, share the loop’s dashboard link. For a new destination choose **Add destination → Connect new destination → Custom RTMP**. For rotation edit the saved destination. Check `destination_list` and `stream_get` before linking because dashboard setup can already link the destination.
+For a new custom RTMP or RTMPS destination, share the loop’s dashboard link. The user selects **Add destination → Connect new destination → Custom RTMP** and saves the settings privately. Check `destination_list` and `stream_get` afterward because the dashboard can link it during setup. Reuse an existing destination by ID.
 
 ## Two kinds of stream
 
@@ -24,12 +20,6 @@ The user authorizes workspaces through the client's OAuth flow. Never ask for pa
 | `scene` | Frames of graphics, data, live feeds and a script | 1080p60 | building-scenes |
 
 A stream keeps its kind. If the name already exists, ask before creating a duplicate.
-
-## Select an item and set defaults
-
-A Streamloop mention identifies one item in the active workspace. Use its ID when reading the stream with `stream_get`, the scene with `scene_get` or the media with `upload_get_import_job_state`. A mention selects the target only. Check the current state before a change. If access is lost, ask the user to select the item again. Never substitute a similar name.
-
-Use `settings_read` to check defaults when needed. Save only preferences the user explicitly wants remembered with `settings_update`. They apply to this user, workspace and connected client. For one request, pass an explicit value to the relevant tool and leave saved preferences alone. Resolution and frame rate apply to new streams. If a saved resolution exceeds the scene limit, ask which supported size to use for that draft.
 
 ## Chat attachments
 

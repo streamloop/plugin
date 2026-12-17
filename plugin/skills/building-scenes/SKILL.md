@@ -81,10 +81,6 @@ When the user wants the actual logo or background in the scene, follow the strea
 
 A refused write changes nothing; fix every entry in `errors`, including ones "already in the draft". `CONFLICT`: read again and redo the change on what is there. `EDIT_NO_MATCH`: copy `old` from the stored code. `STALE_PUBLISH`: a newer publication exists, compare and ask before replacing it.
 
-## Inspect a preview
-
-In compatible chats, **Inspect scene** lets the user select frames and layers or compare revisions. **Use in chat** shares the selection. Keep the scene ID, path, time and revision from that selection. Check the current draft revision before editing and confirm the intended change if it has moved. The inspector is read-only. A comparison uses sample data at the same animation time on both sides. For clients without the inspector, use `scene_list_revisions` and show a `scene_preview` for each requested version using the same frame, time and sample data.
-
 ## Composing a frame
 
 - A frame is the whole picture. An "overlay on the camera" means the feed is in the same frame, as `background={{ type: "video", source }}` or a Video layer underneath.
