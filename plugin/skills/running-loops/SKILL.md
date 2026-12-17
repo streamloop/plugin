@@ -12,5 +12,4 @@ A loop plays its video playlist (and optional audio playlist) to its linked dest
 - Start every `playlist_patch` with the `/version` test so a concurrent edit is refused; on `CONFLICT`, read again and rebuild the patch.
 - Rule-based order ("a jingle every 5 songs"): `custom_order_create` with the `playlistId`. A `MESSAGE` status is a question for the user.
 - A schedule's UTC offset is fixed, so after a daylight-saving change the window moves an hour in the user's day: name the shifted local time (a `-05:00` 9 pm start runs at 10 pm once clocks go forward). Read `scheduledUTC` back in the user's time.
-- RTMP destinations are added privately in the dashboard (**Add destination**). Never take a key in chat; if one was pasted, recommend rotating it.
 - YouTube: confirm the channel with the user before creating the destination. Changing `runBackupStream` while live changes YouTube delivery: confirm first.
