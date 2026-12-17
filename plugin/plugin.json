@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "streamloop",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Build live scenes, arrange 24/7 video playlists and manage broadcasts in your Streamloop workspace.",
   "author": {
     "name": "Streamloop",
@@ -102,7 +102,7 @@
         "commerce_description": "The plugin operates an existing Streamloop account. Streaming, media preparation and Smart order requests can use existing workspace credits. The plugin reports balance and usage and offers no purchases, top-ups, subscription changes or checkout links."
       },
       "publication": {
-        "release_notes": "Streamloop 1.5.2 improves typography and spacing in broadcast graphics. Large figures and units share a baseline, and live comparisons keep their labels and emphasis aligned as values change."
+        "release_notes": "Streamloop 1.5.3 adds pre-publish checks for typography, spacing and live data bindings, and removes the RTMP destination instruction from running-loops."
       }
     }
   }
