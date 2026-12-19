@@ -23,6 +23,12 @@ class GrokPluginTest(unittest.TestCase):
         skills = (ROOT / "plugin/skills").glob("*/SKILL.md")
         self.assertCountEqual(grok["skills"], [p.parent.relative_to(ROOT).as_posix() for p in skills])
 
+    def test_repository_license(self):
+        license_text = (ROOT / "LICENSE").read_bytes()
+        self.assertTrue(license_text.startswith(b"MIT License"))
+        self.assertEqual(license_text, (ROOT / "plugin/LICENSE").read_bytes())
+        self.assertEqual(read_json(".cursor-plugin/plugin.json")["license"], "MIT")
+
     def test_hosted_connection(self):
         grok = read_json(".cursor-plugin/plugin.json")
         self.assertEqual(grok["mcpServers"], "./plugin/.mcp.json")

@@ -2,6 +2,8 @@
 
 Use [Streamloop](https://streamloop.app) to turn a playlist into a 24/7 broadcast or design a scene with changing graphics and live data. The plugin connects your assistant to the hosted Streamloop MCP server and includes four skills. Start with a draft, check the preview and pick the saved destinations you want to use.
 
+The Streamloop plugin is available under the [MIT License](LICENSE).
+
 ## Install
 
 ### Codex CLI
